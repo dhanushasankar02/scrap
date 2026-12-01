@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Services · Scrap Recycle</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Framer Motion via ESM module -->
+  <script type="module">
+    import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/framer-motion@11.0.8/+esm";
+    window.motion = { animate, inView, stagger };
+  </script>
+
+  <style>
+    /* ----- RESET & VARIABLES ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    :root {
+      --bg-primary: #ffffff;
+      --bg-navbar: #ffffff;
+      --bg-footer: #f4f9f4;
+      --bg-card: #ffffff;
+      --bg-hero: #e9f5ea;
+      --bg-section-alt: #f8fbf8;
+      --text-primary: #1e2e1e;
+      --text-secondary: #2d4a2d;
+      --text-muted: #5a7a5a;
+      --accent-green: #1e7a3c;
+      --accent-green-light: #2e9e4f;
+      --border-light: #d0e0d0;
+      --shadow-sm: 0 4px 12px rgba(0, 30, 0, 0.05);
+      --shadow-md: 0 8px 24px rgba(0, 30, 0, 0.08);
+      --btn-text: #ffffff;
+      --nav-hover-bg: #e9f3e9;
+      --logo-icon-bg: #e1f0e1;
+    }
+
+    html[data-theme="dark"] {
+      --bg-primary: #121c12;
+      --bg-navbar: #0e1a0e;
+      --bg-footer: #0a140a;
+      --bg-card: #182818;
+      --bg-hero: #0e1a0e;
+      --bg-section-alt: #0c160c;
+      --text-primary: #e2f0e2;
+      --text-secondary: #c0dcc0;
+      --text-muted: #8aaa8a;
+      --accent-green: #3fa963;
+      --accent-green-light: #5bc47e;
+      --border-light: #2d4a2d;
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.6);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.8);
+      --btn-text: #0a140a;
+      --nav-hover-bg: #1e3320;
+      --logo-icon-bg: #1e3a1e;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.2s ease;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ----- NAVBAR (UNTOUCHED) ----- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background-color: var(--bg-navbar);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      z-index: 1000;
+      padding: 0.75rem 1.5rem;
+      transition: background-color 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1440px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+      z-index: 2;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      background: var(--logo-icon-bg);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-green);
+      font-size: 1.6rem;
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      padding: 3px;
+    }
+
+    .logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .logo-main { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.5px; color: var(--text-primary); }
+    .logo-main span { color: var(--accent-green); }
+    .logo-tagline { font-size: 0.6rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--text-secondary); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 1rem;
+      transition: all 0.2s;
+    }
+
+    .nav-links li a {
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 30px;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links li a:hover,
+    .nav-links li a.active {
+      background-color: var(--nav-hover-bg);
+      color: var(--accent-green);
+    }
+
+    .nav-links li a.active {
+      font-weight: 700;
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+
+    .quote-btn {
+      background-color: var(--accent-green);
+      color: var(--btn-text) !important;
+      font-weight: 600;
+      padding: 0.6rem 1.2rem !important;
+      border-radius: 40px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 10px rgba(30, 122, 60, 0.25);
+      transition: background 0.2s, transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quote-btn:hover { background-color: var(--accent-green-light); transform: translateY(-1px); }
+
+    .toggle-group { display: flex; gap: 0.5rem; align-items: center; }
+
+    .toggle-btn {
+      background: transparent;
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .toggle-btn:hover { background-color: var(--nav-hover-bg); border-color: var(--accent-green); color: var(--accent-green); }
+
+    .hamburger {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      width: 44px;
+      height: 44px;
+      border-radius: 40px;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    /* ==========================================
+       FULL SCREEN HERO SECTION
+       ========================================== */
+    .services-hero {
+      position: relative;
+      width: 100%;
+      height: 100vh; /* Full Screen */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .services-hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .services-hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .services-hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(10, 20, 10, 0.7) 0%, rgba(10, 20, 10, 0.5) 100%);
+      z-index: 2;
+    }
+
+    .services-hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      max-width: 800px;
+      padding: 0 2rem;
+      color: #ffffff;
+    }
+
+    .services-hero-content h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      letter-spacing: -1px;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+
+    .services-hero-content p {
+      font-size: 1.3rem;
+      line-height: 1.6;
+      opacity: 0.95;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    /* ==========================================
+       OUR SERVICES PAGE SPECIFIC STYLES
+       (Unique layouts, no repeats)
+       ========================================== */
+    
+    /* Section 1: Scrap Buying & Selling (Asymmetric Split) */
+    .srv-1-asym {
+      display: flex;
+      max-width: 1200px;
+      margin: 6rem auto;
+      padding: 0 2rem;
+      align-items: center;
+      gap: 5rem;
+    }
+
+    .srv-1-text {
+      flex: 1.2;
+    }
+
+    .srv-1-text h2 {
+      font-size: 2.5rem;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .srv-1-text p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .srv-1-features {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .srv-1-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .srv-1-feature i {
+      font-size: 1.5rem;
+      color: var(--accent-green);
+      background: var(--logo-icon-bg);
+      padding: 1rem;
+      border-radius: 16px;
+    }
+
+    .srv-1-feature h4 {
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .srv-1-feature p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    .srv-1-img {
+      flex: 1;
+      height: 500px;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .srv-1-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Section 2: Industrial & Factory Clearance (Diagonal Grid) */
+    .srv-2-diagonal {
+      background-color: var(--bg-section-alt);
+      padding: 6rem 2rem;
+    }
+
+    .srv-2-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .srv-2-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      height: 350px;
+      display: flex;
+      align-items: flex-end;
+      padding: 2rem;
+    }
+
+    .srv-2-card img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .srv-2-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 100%);
+      z-index: 2;
+    }
+
+    .srv-2-content {
+      position: relative;
+      z-index: 3;
+      color: #ffffff;
+    }
+
+    .srv-2-content h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .srv-2-content p {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    /* Section 3: Bulk Purchasing (Horizontal Strip) */
+    .srv-3-strip {
+      max-width: 1200px;
+      margin: 5rem auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      background: var(--bg-card);
+      border-radius: 24px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+    }
+
+    .srv-3-strip-img {
+      flex: 1;
+      height: 400px;
+    }
+
+    .srv-3-strip-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .srv-3-strip-content {
+      flex: 1.2;
+      padding: 4rem;
+    }
+
+    .srv-3-strip-content h2 {
+      font-size: 2.2rem;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .srv-3-strip-content p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .srv-3-strip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      color: var(--accent-green);
+      font-size: 1.1rem;
+    }
+
+    /* Section 4: Scrap Transportation (Modern Redesign) */
+    .srv-4-grid {
+      background-color: var(--bg-section-alt);
+      padding: 6rem 2rem;
+    }
+
+    .srv-4-container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .srv-4-header {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .srv-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--nav-hover-bg);
+      color: var(--accent-green);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border-light);
+    }
+
+    .srv-4-header h2 {
+      font-size: 2.4rem;
+      color: var(--text-primary);
+      margin-bottom: 0.8rem;
+      letter-spacing: -0.5px;
+    }
+
+    .srv-4-header p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .srv-4-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin-bottom: 0;
+    }
+
+    .srv-trans-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .srv-trans-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-green);
+    }
+
+    .srv-trans-media {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      background: #1e281e;
+    }
+
+    .srv-trans-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .srv-trans-card:hover .srv-trans-media img {
+      transform: scale(1.05);
+    }
+
+    .srv-trans-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(15, 30, 15, 0.85);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.35rem 0.8rem;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .srv-trans-badge i {
+      color: var(--accent-green-light);
+    }
+
+    .srv-trans-body {
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .srv-trans-icon-title {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .trans-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--nav-hover-bg);
+      color: var(--accent-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .srv-trans-icon-title h3 {
+      font-size: 1.3rem;
+      color: var(--text-primary);
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .trans-sub {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-green);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .srv-trans-body p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 1.4rem;
+    }
+
+    .srv-trans-specs {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .srv-trans-specs li {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .srv-trans-specs li i {
+      color: var(--accent-green);
+      font-size: 0.8rem;
+    }
+
+    /* Section 5: Recycling Services (Card Flip / Wide Flex) */
+    .srv-5-flex {
+      max-width: 1200px;
+      margin: 6rem auto;
+      padding: 0 2rem;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .srv-5-card {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .srv-5-icon {
+      width: 80px;
+      height: 80px;
+      background: var(--logo-icon-bg);
+      color: var(--accent-green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin: 0 auto 1.5rem;
+    }
+
+    .srv-5-card h3 {
+      font-size: 1.5rem;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .srv-5-card p {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Section 6: Full Service Network (Map/Stats style) */
+    .srv-6-network {
+      background: linear-gradient(135deg, var(--accent-green) 0%, #145c2c 100%);
+      padding: 6rem 2rem;
+      color: #ffffff;
+    }
+
+    .srv-6-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 3rem;
+    }
+
+    .srv-6-text {
+      max-width: 500px;
+    }
+
+    .srv-6-text h2 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .srv-6-text p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      line-height: 1.6;
+    }
+
+    .srv-6-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .srv-6-stat {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 1.5rem 2rem;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .srv-6-stat h4 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .srv-6-stat span {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.8;
+    }
+
+    /* ----- FOOTER (UNTOUCHED) ----- */
+    .site-footer {
+      background-color: var(--bg-footer);
+      border-top: 1px solid var(--border-light);
+      padding: 4rem 2rem 1.5rem;
+      transition: background-color 0.25s, border-color 0.25s;
+    }
+
+    .footer-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-col h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      color: var(--text-primary);
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    .footer-col h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background-color: var(--accent-green);
+      border-radius: 2px;
+    }
+
+    [dir="rtl"] .footer-col h3::after { left: auto; right: 0; }
+
+    .footer-logo { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
+    .footer-logo .logo-icon { width: 36px; height: 36px; font-size: 1.3rem; background: var(--bg-primary); }
+    .footer-logo .logo-main { font-size: 1.2rem; }
+
+    .footer-about {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-links { display: flex; gap: 0.8rem; }
+    .social-links a {
+      display: flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 50%;
+      background-color: var(--bg-primary); color: var(--text-secondary);
+      border: 1px solid var(--border-light); transition: all 0.2s;
+    }
+    .social-links a:hover { background-color: var(--accent-green); color: #fff; border-color: var(--accent-green); transform: translateY(-2px); }
+
+    .footer-links li { margin-bottom: 0.8rem; }
+    .footer-links a { color: var(--text-muted); font-size: 0.95rem; transition: color 0.2s, padding 0.2s; display: inline-block; }
+    .footer-links a:hover { color: var(--accent-green); padding-left: 4px; }
+    [dir="rtl"] .footer-links a:hover { padding-left: 0; padding-right: 4px; }
+
+    .footer-contact li {
+      display: flex; align-items: flex-start; gap: 0.8rem;
+      margin-bottom: 1rem; color: var(--text-muted);
+      font-size: 0.95rem; line-height: 1.5;
+    }
+    .footer-contact i { color: var(--accent-green); font-size: 1.1rem; margin-top: 2px; }
+
+    .footer-bottom {
+      max-width: 1440px; margin: 0 auto; padding-top: 1.5rem;
+      border-top: 1px solid var(--border-light); display: flex;
+      flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 1rem; font-size: 0.9rem; color: var(--text-muted);
+    }
+
+    .footer-bottom-links { display: flex; gap: 1.5rem; }
+    .footer-bottom-links a { color: var(--text-muted); transition: color 0.2s; }
+    .footer-bottom-links a:hover { color: var(--accent-green); }
+
+    .nav-menu { display: contents; }
+    .nav-overlay { display: none; }
+
+    /* ----- RESPONSIVE (General) ----- */
+    @media screen and (max-width: 992px) {
+      .nav-container { flex-wrap: wrap; }
+      .logo-area { order: 1; }
+      .hamburger { display: flex; order: 2; margin-left: auto; position: relative; z-index: 1002; }
+      [dir="rtl"] .hamburger { margin-left: 0; margin-right: auto; }
+
+      .nav-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+      }
+
+      .nav-overlay.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .nav-menu {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 300px;
+        max-width: 85vw;
+        height: 100vh;
+        background-color: var(--bg-navbar);
+        border-left: 1px solid var(--border-light);
+        box-shadow: -8px 0 24px rgba(0, 0, 0, 0.18);
+        padding: 5.5rem 1.25rem 2rem;
+        gap: 1rem;
+        overflow-y: auto;
+        z-index: 1001;
+        transform: translateX(100%);
+        visibility: hidden;
+        pointer-events: none;
+        transition: transform 0.3s ease, visibility 0.3s ease;
+      }
+
+      .nav-menu.active {
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .nav-links {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 0.25rem;
+        margin: 0;
+        padding: 0;
+      }
+      .nav-links li { width: 100%; }
+      .nav-links li a { display: block; padding: 0.8rem 1.2rem; border-radius: 12px; }
+
+      .nav-actions {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        align-items: stretch;
+        gap: 0.8rem;
+        margin-top: 0.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border-light);
+      }
+      .quote-btn { justify-content: center; padding: 0.8rem 1.2rem !important; }
+      .nav-actions .quote-btn span { display: inline; }
+      .toggle-group { justify-content: center; gap: 1rem; width: 100%; }
+      .toggle-btn { width: 48px; height: 48px; }
+
+      .services-hero-content h1 { font-size: 3rem; }
+      .services-hero-content p { font-size: 1.1rem; }
+
+      .srv-1-asym { flex-direction: column; gap: 2rem; }
+      .srv-1-img { height: 300px; width: 100%; }
+      .srv-2-container { grid-template-columns: 1fr; }
+      .srv-3-strip { flex-direction: column; }
+      .srv-3-strip-img { height: 250px; width: 100%; }
+      .srv-3-strip-content { padding: 2rem; }
+      .srv-4-cards-grid { grid-template-columns: 1fr; }
+      .srv-5-flex { flex-direction: column; }
+      .srv-6-container { flex-direction: column; align-items: flex-start; }
+      .srv-6-stats { width: 100%; grid-template-columns: 1fr 1fr; }
+
+      .footer-container { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media screen and (max-width: 600px) {
+      .quote-btn span { display: none; }
+      .quote-btn i { margin: 0; font-size: 1.2rem; }
+      .logo-main { font-size: 1.1rem; }
+      .logo-icon { width: 38px; height: 38px; }
+
+      .services-hero-content h1 { font-size: 2.2rem; }
+      .srv-6-stats { grid-template-columns: 1fr; }
+      
+      .footer-container { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="mainNavbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo-area">
+        <div class="logo-icon"><img src="images/logo.png" alt="Scrap Recycle Logo"></div>
+        <div class="logo-text">
+          <div class="logo-main">SCRAP <span>RECYCLE</span></div>
+          <div class="logo-tagline">BUY • SELL • RECYCLE</div>
+        </div>
+      </a>
+
+      <div class="nav-overlay" id="navOverlay"></div>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="scrap material.html">Scrap Materials</a></li>
+          <li><a href="services.html" class="active">Our Services</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+
+        <div class="nav-actions" id="navActions">
+          <a href="contact.html" class="quote-btn">
+            <i class="fas fa-file-invoice"></i> <span>Request a Quote</span>
+          </a>
+          <div class="toggle-group">
+            <button class="toggle-btn" id="themeToggle" aria-label="Toggle dark mode">
+              <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            <button class="toggle-btn" id="rtlToggle" aria-label="Toggle RTL/LTR">
+              <i class="fas fa-arrow-right-arrow-left" id="rtlIcon"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="home-wrapper">
+    
+    <!-- FULL SCREEN HERO SECTION -->
+    <section class="services-hero">
+      <div class="services-hero-bg">
+        <!-- Replace with your actual Gemini generated hero image -->
+        <img src="images/our-services-hero.jpg" alt="Our Services Background" />
+      </div>
+      <div class="services-hero-overlay"></div>
+      <div class="services-hero-content" data-motion="hero-fade-up">
+        <h1>Our Services</h1>
+        <p>From collecting your industrial waste to providing top-tier recycling solutions, we offer an end-to-end suite of services designed to maximize your scrap value while protecting the environment.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 1: Scrap Buying & Selling (Framer: Fade Right & Fade Left) -->
+    <section class="srv-1-asym" id="srv1">
+      <div class="srv-1-text" data-motion="fade-right-srv">
+        <h2>Scrap Buying & Selling</h2>
+        <p>We act as your direct partner in the circular economy. Whether you are looking to clear out old inventory or purchase processed materials for manufacturing, we offer transparent, market-leading rates.</p>
+        <div class="srv-1-features">
+          <div class="srv-1-feature">
+            <i class="fas fa-hand-holding-usd"></i>
+            <div>
+              <h4>Competitive Pricing</h4>
+              <p>Daily updated rates based on global commodity markets.</p>
+            </div>
+          </div>
+          <div class="srv-1-feature">
+            <i class="fas fa-balance-scale"></i>
+            <div>
+              <h4>Certified Weighing</h4>
+              <p>100% accurate digital scales for total peace of mind.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="srv-1-img" data-motion="fade-left-srv">
+        <img src="images/scrap-buying.jpg" alt="Scrap Buying and Selling" />
+      </div>
+    </section>
+
+    <!-- SECTION 2: Industrial & Factory Clearance (Framer: Slide Up & Scale) -->
+    <section class="srv-2-diagonal" id="srv2">
+      <div class="srv-2-container">
+        <div class="srv-2-card" data-motion="scale-up-srv">
+          <img src="images/industrial-clearance.jpg" alt="Industrial Scrap Collection" />
+          <div class="srv-2-content">
+            <h3>Industrial Scrap Collection</h3>
+            <p>Regular, scheduled collection for manufacturing plants and warehouses.</p>
+          </div>
+        </div>
+        <div class="srv-2-card" data-motion="scale-up-srv-delayed">
+          <img src="images/factory-clearance.jpg" alt="Factory Scrap Clearance" />
+          <div class="srv-2-content">
+            <h3>Factory Scrap Clearance</h3>
+            <p>Complete site clearance, including heavy machinery dismantling.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Bulk Scrap Purchasing (Framer: Slide Left) -->
+    <section class="srv-3-strip" id="srv3">
+      <div class="srv-3-strip-img" data-motion="slide-left-srv">
+        <img src="images/bulk-purchasing.jpg" alt="Bulk Scrap Purchasing" />
+      </div>
+      <div class="srv-3-strip-content" data-motion="slide-right-srv">
+        <h2>Bulk Scrap Purchasing</h2>
+        <p>Got a massive load? We specialize in high-volume purchases. Our dedicated logistics team ensures rapid deployment of roll-off containers and heavy transport to your site.</p>
+        <a href="contact.html" class="srv-3-strip-btn">Contact Sales <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Scrap Transportation (Modern Fleet & Logistics) -->
+    <section class="srv-4-grid" id="srv4">
+      <div class="srv-4-container">
+        <div class="srv-4-header" data-motion="fade-up-srv">
+          <span class="srv-badge"><i class="fas fa-truck-moving"></i> Fleet & Logistics Network</span>
+          <h2>Scrap Transportation & Logistics</h2>
+          <p>From rapid on-site bin drop-offs to heavy 40-ton articulated flatbed hauls, our specialized transport network ensures fast, certified, and compliant scrap removal.</p>
+        </div>
+
+        <div class="srv-4-cards-grid" data-motion="stagger-grid-srv">
+          <!-- Card 1: Heavy Transport Fleet -->
+          <div class="srv-trans-card">
+            <div class="srv-trans-media">
+              <img src="images/transport-truck.jpg" alt="Heavy Fleet Transport" />
+              <div class="srv-trans-badge">
+                <i class="fas fa-truck-monster"></i> 40+ Ton Capacity
+              </div>
+            </div>
+            <div class="srv-trans-body">
+              <div class="srv-trans-icon-title">
+                <div class="trans-icon"><i class="fas fa-truck"></i></div>
+                <div>
+                  <h3>Heavy Fleet Transport</h3>
+                  <span class="trans-sub">Industrial & Demolition Haulage</span>
+                </div>
+              </div>
+              <p>Equipped with multi-axle low-loaders, hydraulic tippers, and heavy-duty flatbeds designed specifically for bulky steel scrap, oversized machinery, and structural beams.</p>
+              <ul class="srv-trans-specs">
+                <li><i class="fas fa-check"></i> Multi-axle hydraulic trailers</li>
+                <li><i class="fas fa-check"></i> Oversized cargo transit permits</li>
+                <li><i class="fas fa-check"></i> Heavy machinery & demo scrap transport</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Card 2: Roll-off Containers -->
+          <div class="srv-trans-card">
+            <div class="srv-trans-media">
+              <img src="images/transport-container.jpg" alt="Roll-off Containers" />
+              <div class="srv-trans-badge">
+                <i class="fas fa-dumpster"></i> 10–40 Yd Containers
+              </div>
+            </div>
+            <div class="srv-trans-body">
+              <div class="srv-trans-icon-title">
+                <div class="trans-icon"><i class="fas fa-boxes-stacked"></i></div>
+                <div>
+                  <h3>Roll-Off Containers & Bins</h3>
+                  <span class="trans-sub">On-Site Waste Storage</span>
+                </div>
+              </div>
+              <p>Heavy-gauge steel scrap bins delivered and staged directly at your manufacturing plant or jobsite. When filled, call for scheduled swaps with zero workflow downtime.</p>
+              <ul class="srv-trans-specs">
+                <li><i class="fas fa-check"></i> 10, 20, 30 & 40 cubic yard capacities</li>
+                <li><i class="fas fa-check"></i> Same-day drop-off & scheduled bin swaps</li>
+                <li><i class="fas fa-check"></i> Lockable lids available for high-value scrap</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Card 3: Nationwide Logistics -->
+          <div class="srv-trans-card">
+            <div class="srv-trans-media">
+              <img src="images/transport-logistics.jpg" alt="Nationwide Logistics" />
+              <div class="srv-trans-badge">
+                <i class="fas fa-satellite-dish"></i> GPS Tracked
+              </div>
+            </div>
+            <div class="srv-trans-body">
+              <div class="srv-trans-icon-title">
+                <div class="trans-icon"><i class="fas fa-route"></i></div>
+                <div>
+                  <h3>Nationwide Freight Logistics</h3>
+                  <span class="trans-sub">End-to-End Route Management</span>
+                </div>
+              </div>
+              <p>Strategic interstate route planning with real-time GPS fleet telemetry, environmental transport compliance manifests, and digital weighbridge verification receipts.</p>
+              <ul class="srv-trans-specs">
+                <li><i class="fas fa-check"></i> Real-time fleet tracking & live ETA</li>
+                <li><i class="fas fa-check"></i> Certified weighbridge tickets provided</li>
+                <li><i class="fas fa-check"></i> 100% comprehensive transit insurance</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Card 4: On-Site Loading -->
+          <div class="srv-trans-card">
+            <div class="srv-trans-media">
+              <img src="images/transport-loading.jpg" alt="On-Site Loading & Rigging" />
+              <div class="srv-trans-badge">
+                <i class="fas fa-helmet-safety"></i> Certified Operators
+              </div>
+            </div>
+            <div class="srv-trans-body">
+              <div class="srv-trans-icon-title">
+                <div class="trans-icon"><i class="fas fa-magnet"></i></div>
+                <div>
+                  <h3>On-Site Rigging & Loading</h3>
+                  <span class="trans-sub">Turnkey Loading Services</span>
+                </div>
+              </div>
+              <p>Our skilled logistics crews bring mobile hydraulic cranes, electro-magnets, and excavator grapples to safely cut, lift, sort, and load heavy scrap right on your premises.</p>
+              <ul class="srv-trans-specs">
+                <li><i class="fas fa-check"></i> Mobile cranes & scrap grab excavators</li>
+                <li><i class="fas fa-check"></i> Oxy-fuel cutting & torch sizing crews</li>
+                <li><i class="fas fa-check"></i> Zero manpower burden on your team</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 5: Recycling Services (Framer: 3D Rotate X) -->
+    <section class="srv-5-flex" id="srv5">
+      <div class="srv-5-card" data-motion="rotate-x-srv">
+        <div class="srv-5-icon"><i class="fas fa-recycle"></i></div>
+        <h3>Eco-Processing</h3>
+        <p>We sort and process materials to the highest environmental standards.</p>
+      </div>
+      <div class="srv-5-card" data-motion="rotate-x-srv-delayed">
+        <div class="srv-5-icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>Secure Destruction</h3>
+        <p>Guaranteed data destruction for e-waste and sensitive industrial materials.</p>
+      </div>
+      <div class="srv-5-card" data-motion="rotate-x-srv-delayed-2">
+        <div class="srv-5-icon"><i class="fas fa-certificate"></i></div>
+        <h3>Compliance</h3>
+        <p>Full documentation and certification for your environmental audits.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Network & Reach (Framer: Counter/Scale) -->
+    <section class="srv-6-network" id="srv6">
+      <div class="srv-6-container">
+        <div class="srv-6-text" data-motion="fade-up-network">
+          <h2>A Network You Can Trust</h2>
+          <p>Our extensive logistics and recycling network allows us to service clients across the nation, ensuring your scrap never goes to waste.</p>
+        </div>
+        <div class="srv-6-stats" data-motion="scale-stats">
+          <div class="srv-6-stat">
+            <h4>50+</h4>
+            <span>Locations</span>
+          </div>
+          <div class="srv-6-stat">
+            <h4>1M+</h4>
+            <span>Tons Recycled</span>
+          </div>
+          <div class="srv-6-stat">
+            <h4>24/7</h4>
+            <span>Support</span>
+          </div>
+          <div class="srv-6-stat">
+            <h4>100%</h4>
+            <span>Eco-Friendly</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER (UNTOUCHED) ========== -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      
+      <div class="footer-col">
+        <a href="index.html" class="footer-logo">
+          <div class="logo-icon"><img src="images/logo.png" alt="Scrap Recycle Logo"></div>
+          <div class="logo-text">
+            <div class="logo-main">SCRAP <span>RECYCLE</span></div>
+          </div>
+        </a>
+        <p class="footer-about">
+          Leading the way in responsible scrap buying and recycling. We help businesses and individuals turn waste into value while protecting the environment.
+        </p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="contact.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Materials</h3>
+        <ul class="footer-links">
+          <li><a href="scrap material.html">Scrap Metal</a></li>
+          <li><a href="scrap material.html">Plastics</a></li>
+          <li><a href="scrap material.html">Paper & Cardboard</a></li>
+          <li><a href="scrap material.html">E-Waste</a></li>
+          <li><a href="scrap material.html">Copper & Aluminum</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact Us</h3>
+        <ul class="footer-contact">
+          <li>
+            <i class="fas fa-map-marker-alt"></i>
+            <span>123 Recycling Way, Green City, GC 45678</span>
+          </li>
+          <li>
+            <i class="fas fa-phone-alt"></i>
+            <span>+1 (800) 555-SCRP</span>
+          </li>
+          <li>
+            <i class="fas fa-envelope"></i>
+            <span>info@scraprecycle.com</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="copyright">
+        &copy; 2024 Scrap Recycle. All rights reserved.
+      </div>
+      <div class="footer-bottom-links">
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Framer Motion Setup & Scripts -->
+  <script>
+    (function() {
+      // ---------- DARK MODE ----------
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') {
+        htmlEl.setAttribute('data-theme', 'dark');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+      } else {
+        htmlEl.setAttribute('data-theme', 'light');
+        themeIcon.classList.replace('fa-sun', 'fa-moon');
+      }
+
+      themeToggle.addEventListener('click', () => {
+        if (htmlEl.getAttribute('data-theme') === 'dark') {
+          htmlEl.setAttribute('data-theme', 'light');
+          themeIcon.classList.replace('fa-sun', 'fa-moon');
+          localStorage.setItem('theme', 'light');
+        } else {
+          htmlEl.setAttribute('data-theme', 'dark');
+          themeIcon.classList.replace('fa-moon', 'fa-sun');
+          localStorage.setItem('theme', 'dark');
+        }
+      });
+
+      // ---------- RTL / LTR TOGGLE ----------
+      const rtlToggle = document.getElementById('rtlToggle');
+      if (!htmlEl.getAttribute('dir')) htmlEl.setAttribute('dir', 'ltr');
+      rtlToggle.addEventListener('click', () => {
+        if (htmlEl.getAttribute('dir') === 'rtl') {
+          htmlEl.setAttribute('dir', 'ltr');
+        } else {
+          htmlEl.setAttribute('dir', 'rtl');
+        }
+      });
+
+      // ---------- MOBILE HAMBURGER MENU ----------
+      const hamburger = document.getElementById('hamburger');
+      const navMenu = document.getElementById('navMenu');
+      const navOverlay = document.getElementById('navOverlay');
+
+      function closeMenu() {
+        navMenu.classList.remove('active');
+        if (navOverlay) navOverlay.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+        const icon = hamburger.querySelector('i');
+        if (icon) icon.classList.replace('fa-times', 'fa-bars');
+      }
+
+      hamburger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = navMenu.classList.toggle('active');
+        if (navOverlay) navOverlay.classList.toggle('active', isOpen);
+        hamburger.setAttribute('aria-expanded', isOpen);
+
+        const icon = hamburger.querySelector('i');
+        if (icon) {
+          if (isOpen) {
+            icon.classList.replace('fa-bars', 'fa-times');
+          } else {
+            icon.classList.replace('fa-times', 'fa-bars');
+          }
+        }
+      });
+
+      if (navOverlay) {
+        navOverlay.addEventListener('click', closeMenu);
+      }
+
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+
+      // Highlight active nav link based on current page URL
+      const currentPath = window.location.pathname.split('/').pop().toLowerCase() || 'index.html';
+      document.querySelectorAll('.nav-links li a').forEach(link => {
+        const rawHref = link.getAttribute('href');
+        if (!rawHref) return;
+        const linkPath = decodeURIComponent(rawHref).split('/').pop().toLowerCase();
+        if (linkPath === currentPath || (currentPath === '' && linkPath === 'index.html')) {
+          link.classList.add('active');
+        }
+      });
+    })();
+
+    // ---------- FRAMER MOTION ANIMATIONS (Services Page Unique) ----------
+    window.addEventListener('load', () => {
+      if (!window.motion) return;
+      const { animate, inView, stagger } = window.motion;
+
+      const animConfig = { duration: 0.8, ease: "easeOut" };
+
+      // 0. Hero Content Fade Up
+      inView("[data-motion='hero-fade-up']", (el) => {
+        animate(el, { opacity: [0, 1], y: [40, 0] }, { duration: 1, ease: "easeOut", delay: 0.2 });
+      }, { margin: "-10%" });
+
+      // 1. Fade Right (Srv 1 Text)
+      inView("[data-motion='fade-right-srv']", (el) => {
+        animate(el, { opacity: [0, 1], x: [-60, 0] }, animConfig);
+      }, { margin: "-10%" });
+
+      // 2. Fade Left (Srv 1 Image)
+      inView("[data-motion='fade-left-srv']", (el) => {
+        animate(el, { opacity: [0, 1], x: [60, 0] }, animConfig);
+      }, { margin: "-10%" });
+
+      // 3. Scale Up (Srv 2 Cards)
+      inView("[data-motion='scale-up-srv']", (el) => {
+        animate(el, { opacity: [0, 1], scale: [0.9, 1] }, animConfig);
+      }, { margin: "-10%" });
+
+      inView("[data-motion='scale-up-srv-delayed']", (el) => {
+        animate(el, { opacity: [0, 1], scale: [0.9, 1] }, { delay: 0.3, ...animConfig });
+      }, { margin: "-10%" });
+
+      // 4. Slide Left (Srv 3 Image)
+      inView("[data-motion='slide-left-srv']", (el) => {
+        animate(el, { opacity: [0, 1], x: [80, 0] }, { duration: 1, ease: "easeOut" });
+      }, { margin: "-10%" });
+
+      // 5. Slide Right (Srv 3 Text)
+      inView("[data-motion='slide-right-srv']", (el) => {
+        animate(el, { opacity: [0, 1], x: [-80, 0] }, { duration: 1, ease: "easeOut" });
+      }, { margin: "-10%" });
+
+      // 6. Fade Up (Srv 4 Title)
+      inView("[data-motion='fade-up-srv']", (el) => {
+        animate(el, { opacity: [0, 1], y: [40, 0] }, animConfig);
+      }, { margin: "-10%" });
+
+      // 7. Stagger Grid (Srv 4 Masonry)
+      inView("[data-motion='stagger-grid-srv']", (el) => {
+        animate(el.children, { opacity: [0, 1], y: [30, 0] }, { delay: stagger(0.2), ...animConfig });
+      }, { margin: "-10%" });
+
+      // 8. Rotate X (Srv 5 Cards)
+      inView("[data-motion='rotate-x-srv']", (el) => {
+        animate(el, { opacity: [0, 1], rotateX: [90, 0] }, { duration: 1, ease: "easeOut" });
+      }, { margin: "-10%" });
+
+      inView("[data-motion='rotate-x-srv-delayed']", (el) => {
+        animate(el, { opacity: [0, 1], rotateX: [90, 0] }, { delay: 0.2, duration: 1, ease: "easeOut" });
+      }, { margin: "-10%" });
+
+      inView("[data-motion='rotate-x-srv-delayed-2']", (el) => {
+        animate(el, { opacity: [0, 1], rotateX: [90, 0] }, { delay: 0.4, duration: 1, ease: "easeOut" });
+      }, { margin: "-10%" });
+
+      // 9. Fade Up Network (Srv 6 Text)
+      inView("[data-motion='fade-up-network']", (el) => {
+        animate(el, { opacity: [0, 1], y: [50, 0] }, { duration: 1, ease: "easeOut" });
+      }, { margin: "-10%" });
+
+      // 10. Scale Stats (Srv 6 Numbers)
+      inView("[data-motion='scale-stats']", (el) => {
+        animate(el.querySelectorAll('.srv-6-stat'), { opacity: [0, 1], scale: [0.7, 1] }, { delay: stagger(0.15), duration: 0.8, ease: "backOut" });
+      }, { margin: "-10%" });
+    });
+  </script>
+</body>
+</html>

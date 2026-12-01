@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scrap Recycle · Home</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* ----- RESET & VARIABLES ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    :root {
+      --bg-primary: #ffffff;
+      --bg-navbar: #ffffff;
+      --bg-footer: #f4f9f4;
+      --bg-card: #ffffff;
+      --bg-hero: #e9f5ea;
+      --text-primary: #1e2e1e;
+      --text-secondary: #2d4a2d;
+      --text-muted: #5a7a5a;
+      --accent-green: #1e7a3c;
+      --accent-green-light: #2e9e4f;
+      --border-light: #d0e0d0;
+      --shadow-sm: 0 4px 12px rgba(0, 30, 0, 0.05);
+      --shadow-md: 0 8px 24px rgba(0, 30, 0, 0.08);
+      --btn-text: #ffffff;
+      --nav-hover-bg: #e9f3e9;
+      --logo-icon-bg: #e1f0e1;
+    }
+
+    html[data-theme="dark"] {
+      --bg-primary: #121c12;
+      --bg-navbar: #0e1a0e;
+      --bg-footer: #0a140a;
+      --bg-card: #182818;
+      --bg-hero: #0e1a0e;
+      --text-primary: #e2f0e2;
+      --text-secondary: #c0dcc0;
+      --text-muted: #8aaa8a;
+      --accent-green: #3fa963;
+      --accent-green-light: #5bc47e;
+      --border-light: #2d4a2d;
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.6);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.8);
+      --btn-text: #0a140a;
+      --nav-hover-bg: #1e3320;
+      --logo-icon-bg: #1e3a1e;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.2s ease;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ----- NAVBAR ----- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background-color: var(--bg-navbar);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      z-index: 1000;
+      padding: 0.75rem 1.5rem;
+      transition: background-color 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1440px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+      z-index: 2;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      background: var(--logo-icon-bg);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-green);
+      font-size: 1.6rem;
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      padding: 3px;
+    }
+
+    .logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .logo-main { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.5px; color: var(--text-primary); }
+    .logo-main span { color: var(--accent-green); }
+    .logo-tagline { font-size: 0.6rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--text-secondary); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 1rem;
+      transition: all 0.2s;
+    }
+
+    .nav-links li a {
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 30px;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links li a:hover,
+    .nav-links li a.active {
+      background-color: var(--nav-hover-bg);
+      color: var(--accent-green);
+    }
+
+    .nav-links li a.active {
+      font-weight: 700;
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+
+    .quote-btn {
+      background-color: var(--accent-green);
+      color: var(--btn-text) !important;
+      font-weight: 600;
+      padding: 0.6rem 1.2rem !important;
+      border-radius: 40px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 10px rgba(30, 122, 60, 0.25);
+      transition: background 0.2s, transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quote-btn:hover { background-color: var(--accent-green-light); transform: translateY(-1px); }
+
+    .toggle-group { display: flex; gap: 0.5rem; align-items: center; }
+
+    .toggle-btn {
+      background: transparent;
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .toggle-btn:hover { background-color: var(--nav-hover-bg); border-color: var(--accent-green); color: var(--accent-green); }
+
+    .hamburger {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      width: 44px;
+      height: 44px;
+      border-radius: 40px;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    /* ----- HOME PAGE STYLES ----- */
+    .home-wrapper {
+      flex: 1;
+      width: 100%;
+    }
+
+    .hero-section {
+      background-color: var(--bg-hero);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border-light);
+      transition: background-color 0.25s;
+    }
+
+    .hero-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      color: var(--text-primary);
+    }
+
+    .hero-text h1 span { color: var(--accent-green); }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+
+    .hero-image {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-light);
+    }
+
+    .section-padding { padding: 5rem 2rem; }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 3rem;
+      font-size: 1.1rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      padding: 0 0 2rem;
+      border-radius: 16px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-green);
+    }
+
+    .service-img {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .service-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .service-card:hover .service-img img {
+      transform: scale(1.05);
+    }
+
+    .service-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--bg-card);
+      color: var(--accent-green);
+      border-radius: 50%;
+      border: 2px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin: -30px auto 1.2rem;
+      position: relative;
+      z-index: 2;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .service-card h3 { font-size: 1.2rem; margin: 0 1.5rem 0.8rem; color: var(--text-primary); }
+    .service-card p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5; margin: 0 1.5rem; }
+
+    .categories-section {
+      background-color: var(--bg-footer);
+      transition: background-color 0.25s;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .category-card {
+      background: var(--bg-card);
+      padding: 0 0 1.5rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      text-align: center;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .category-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-green);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .category-img {
+      width: 100%;
+      height: 150px;
+      overflow: hidden;
+      margin-bottom: 1.1rem;
+    }
+
+    .category-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .category-card:hover .category-img img {
+      transform: scale(1.05);
+    }
+
+    .category-card i { font-size: 2rem; color: var(--accent-green); margin-bottom: 0.6rem; display: block; }
+    .category-card h4 { font-size: 1rem; color: var(--text-primary); padding: 0 1rem; }
+
+    .why-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.8rem;
+    }
+
+    .why-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .why-item i {
+      font-size: 1.5rem;
+      color: var(--accent-green);
+      background: var(--logo-icon-bg);
+      padding: 1rem;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    .why-content h4 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-primary); }
+    .why-content p { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5; }
+
+    .why-image img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-light);
+      display: block;
+    }
+
+    /* =========================================
+       NEW REDESIGNED CTA & CONTACT SECTION
+       ========================================= */
+    .cta-section {
+      position: relative;
+      background: linear-gradient(135deg, #113b1d 0%, #1e7a3c 100%); /* Rich green gradient */
+      padding: 6rem 2rem;
+      overflow: hidden;
+    }
+
+    /* Abstract background shapes for modern look */
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .cta-section::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      left: -50px;
+      width: 400px;
+      height: 400px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .cta-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    /* Left Side: Text & Button */
+    .cta-text h2 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      color: #ffffff;
+    }
+
+    .cta-text p {
+      font-size: 1.15rem;
+      margin-bottom: 2.5rem;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.6;
+    }
+
+    .cta-btn {
+      background-color: #ffffff;
+      color: #1e7a3c;
+      font-weight: 700;
+      padding: 1.1rem 2.5rem;
+      border-radius: 40px;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      background-color: #f4f9f4;
+    }
+
+    /* Right Side: Contact Info Card */
+    .contact-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 24px;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .contact-card h3 {
+      color: #ffffff;
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding-bottom: 0.8rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: #ffffff;
+    }
+
+    .contact-icon {
+      width: 45px;
+      height: 45px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-details span {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.7);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+
+    .contact-details strong {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #ffffff;
+    }
+
+    /* Responsive adjustments for CTA */
+    @media screen and (max-width: 992px) {
+      .cta-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 3rem;
+      }
+      
+      .cta-text h2 { font-size: 2.3rem; }
+      
+      .contact-card {
+        text-align: left;
+        max-width: 500px;
+        margin: 0 auto;
+        width: 100%;
+      }
+    }
+
+    /* ----- FOOTER ----- */
+    .site-footer {
+      background-color: var(--bg-footer);
+      border-top: 1px solid var(--border-light);
+      padding: 4rem 2rem 1.5rem;
+      transition: background-color 0.25s, border-color 0.25s;
+    }
+
+    .footer-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-col h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      color: var(--text-primary);
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    .footer-col h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background-color: var(--accent-green);
+      border-radius: 2px;
+    }
+
+    [dir="rtl"] .footer-col h3::after { left: auto; right: 0; }
+
+    .footer-logo { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
+    .footer-logo .logo-icon { width: 36px; height: 36px; font-size: 1.3rem; background: var(--bg-primary); }
+    .footer-logo .logo-main { font-size: 1.2rem; }
+
+    .footer-about {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-links { display: flex; gap: 0.8rem; }
+    .social-links a {
+      display: flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 50%;
+      background-color: var(--bg-primary); color: var(--text-secondary);
+      border: 1px solid var(--border-light); transition: all 0.2s;
+    }
+    .social-links a:hover { background-color: var(--accent-green); color: #fff; border-color: var(--accent-green); transform: translateY(-2px); }
+
+    .footer-links li { margin-bottom: 0.8rem; }
+    .footer-links a { color: var(--text-muted); font-size: 0.95rem; transition: color 0.2s, padding 0.2s; display: inline-block; }
+    .footer-links a:hover { color: var(--accent-green); padding-left: 4px; }
+    [dir="rtl"] .footer-links a:hover { padding-left: 0; padding-right: 4px; }
+
+    .footer-contact li {
+      display: flex; align-items: flex-start; gap: 0.8rem;
+      margin-bottom: 1rem; color: var(--text-muted);
+      font-size: 0.95rem; line-height: 1.5;
+    }
+    .footer-contact i { color: var(--accent-green); font-size: 1.1rem; margin-top: 2px; }
+
+    .footer-bottom {
+      max-width: 1440px; margin: 0 auto; padding-top: 1.5rem;
+      border-top: 1px solid var(--border-light); display: flex;
+      flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 1rem; font-size: 0.9rem; color: var(--text-muted);
+    }
+
+    .footer-bottom-links { display: flex; gap: 1.5rem; }
+    .footer-bottom-links a { color: var(--text-muted); transition: color 0.2s; }
+    .footer-bottom-links a:hover { color: var(--accent-green); }
+
+    .nav-menu { display: contents; }
+    .nav-overlay { display: none; }
+
+    /* ----- RESPONSIVE (GENERAL) ----- */
+    @media screen and (max-width: 992px) {
+      .nav-container { flex-wrap: wrap; }
+      .logo-area { order: 1; }
+      .hamburger { display: flex; order: 2; margin-left: auto; position: relative; z-index: 1002; }
+      [dir="rtl"] .hamburger { margin-left: 0; margin-right: auto; }
+
+      .nav-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+      }
+
+      .nav-overlay.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .nav-menu {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 300px;
+        max-width: 85vw;
+        height: 100vh;
+        background-color: var(--bg-navbar);
+        border-left: 1px solid var(--border-light);
+        box-shadow: -8px 0 24px rgba(0, 0, 0, 0.18);
+        padding: 5.5rem 1.25rem 2rem;
+        gap: 1rem;
+        overflow-y: auto;
+        z-index: 1001;
+        transform: translateX(100%);
+        visibility: hidden;
+        pointer-events: none;
+        transition: transform 0.3s ease, visibility 0.3s ease;
+      }
+
+      .nav-menu.active {
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .nav-links {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 0.25rem;
+        margin: 0;
+        padding: 0;
+      }
+      .nav-links li { width: 100%; }
+      .nav-links li a { display: block; padding: 0.8rem 1.2rem; border-radius: 12px; }
+
+      .nav-actions {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        align-items: stretch;
+        gap: 0.8rem;
+        margin-top: 0.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border-light);
+      }
+      .quote-btn { justify-content: center; padding: 0.8rem 1.2rem !important; }
+      .nav-actions .quote-btn span { display: inline; }
+      .toggle-group { justify-content: center; gap: 1rem; width: 100%; }
+      .toggle-btn { width: 48px; height: 48px; }
+
+      .hero-container { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
+      .hero-text h1 { font-size: 2.2rem; }
+      .hero-image img { height: 300px; }
+      
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .categories-grid { grid-template-columns: 1fr 1fr; }
+      .why-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .why-image img { height: 280px; }
+      
+      .footer-container { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media screen and (max-width: 600px) {
+      .quote-btn span { display: none; }
+      .quote-btn i { margin: 0; font-size: 1.2rem; }
+      .logo-main { font-size: 1.1rem; }
+      .logo-icon { width: 38px; height: 38px; }
+
+      .hero-text h1 { font-size: 1.8rem; }
+      .hero-image img { height: 240px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .categories-grid { grid-template-columns: 1fr; }
+      .why-layout { grid-template-columns: 1fr; }
+      
+      .contact-card { padding: 1.5rem; }
+      
+      .footer-container { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="mainNavbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo-area">
+        <div class="logo-icon"><img src="images/logo.png" alt="Scrap Recycle Logo"></div>
+        <div class="logo-text">
+          <div class="logo-main">SCRAP <span>RECYCLE</span></div>
+          <div class="logo-tagline">BUY • SELL • RECYCLE</div>
+        </div>
+      </a>
+
+      <div class="nav-overlay" id="navOverlay"></div>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="scrap material.html">Scrap Materials</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+
+        <div class="nav-actions" id="navActions">
+          <a href="contact.html" class="quote-btn">
+            <i class="fas fa-file-invoice"></i> <span>Request a Quote</span>
+          </a>
+          <div class="toggle-group">
+            <button class="toggle-btn" id="themeToggle" aria-label="Toggle dark mode">
+              <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            <button class="toggle-btn" id="rtlToggle" aria-label="Toggle RTL/LTR">
+              <i class="fas fa-arrow-right-arrow-left" id="rtlIcon"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== HOME PAGE CONTENT ========== -->
+  <main class="home-wrapper">
+    
+    <!-- 1. Company Introduction -->
+    <section class="hero-section">
+      <div class="hero-container">
+        <div class="hero-text">
+          <h1>Transforming Scrap into <span>Value</span> for a Greener Tomorrow.</h1>
+          <p>At Scrap Recycle, we are committed to environmental sustainability and efficient resource recovery. We provide top-tier scrap buying services for businesses and individuals, ensuring your waste is processed responsibly.</p>
+          <a href="contact.html" class="quote-btn" style="padding: 1rem 2rem !important; font-size: 1rem;">
+            <i class="fas fa-file-invoice"></i> Get a Free Quote
+          </a>
+        </div>
+        <div class="hero-image">
+          <img src="images/home-hero.jpg" alt="Modern Scrap Recycling Facility" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Scrap Buying Services -->
+    <section class="section-padding container">
+      <h2 class="section-title">Our Scrap Buying Services</h2>
+      <p class="section-subtitle">We provide seamless, eco-friendly disposal and buying solutions tailored to your needs.</p>
+      
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-img">
+            <img src="images/home-service-pickup.jpg" alt="Free Scrap Pickup Service" />
+          </div>
+          <div class="service-icon"><i class="fas fa-truck"></i></div>
+          <h3>Free Pickup</h3>
+          <p>We offer complimentary pickup services for bulk scrap materials right from your location.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-img">
+            <img src="images/home-service-rates.jpg" alt="Best Market Rates & Weighing" />
+          </div>
+          <div class="service-icon"><i class="fas fa-hand-holding-usd"></i></div>
+          <h3>Best Market Rates</h3>
+          <p>Get competitive and transparent pricing based on daily market rates for all materials.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-img">
+            <img src="images/home-service-recycling.jpg" alt="Eco-Friendly Recycling Plant" />
+          </div>
+          <div class="service-icon"><i class="fas fa-leaf"></i></div>
+          <h3>Eco-Friendly Recycling</h3>
+          <p>We ensure 100% of collected scrap is processed safely and responsibly to protect our planet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Main Scrap Categories -->
+    <section class="section-padding categories-section">
+      <div class="container">
+        <h2 class="section-title">Main Scrap Categories</h2>
+        <p class="section-subtitle">We accept a wide variety of materials for recycling and buying.</p>
+        
+        <div class="categories-grid">
+          <div class="category-card">
+            <div class="category-img">
+              <img src="images/home-cat-metal.jpg" alt="Scrap Metal" />
+            </div>
+            <i class="fas fa-cogs"></i>
+            <h4>Scrap Metal</h4>
+          </div>
+          <div class="category-card">
+            <div class="category-img">
+              <img src="images/home-cat-ewaste.jpg" alt="E-Waste" />
+            </div>
+            <i class="fas fa-laptop"></i>
+            <h4>E-Waste</h4>
+          </div>
+          <div class="category-card">
+            <div class="category-img">
+              <img src="images/home-cat-paper.jpg" alt="Paper & Board" />
+            </div>
+            <i class="fas fa-box-open"></i>
+            <h4>Paper & Board</h4>
+          </div>
+          <div class="category-card">
+            <div class="category-img">
+              <img src="images/home-cat-plastics.jpg" alt="Plastics" />
+            </div>
+            <i class="fas fa-bottle-water"></i>
+            <h4>Plastics</h4>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Why Choose Us? -->
+    <section class="section-padding container">
+      <h2 class="section-title">Why Choose Us?</h2>
+      <p class="section-subtitle">We stand out through our commitment to quality, trust, and the environment.</p>
+      
+      <div class="why-layout">
+        <div class="why-grid">
+          <div class="why-item">
+            <i class="fas fa-check-circle"></i>
+            <div class="why-content">
+              <h4>Trusted & Certified</h4>
+              <p>Fully licensed and certified recycling company with years of industry experience.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <i class="fas fa-clock"></i>
+            <div class="why-content">
+              <h4>Fast & Reliable</h4>
+              <p>Quick response times and efficient scheduling for all our pickup and buying services.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <i class="fas fa-shield-alt"></i>
+            <div class="why-content">
+              <h4>Data Security</h4>
+              <p>We securely destroy and recycle all digital and physical data-bearing materials.</p>
+            </div>
+          </div>
+        </div>
+        <div class="why-image">
+          <img src="images/home-why-choose.jpg" alt="Certified Recycling Specialists" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 & 6. Request a Quotation & Contact Information (NEW REDESIGN) -->
+    <section class="cta-section">
+      <div class="cta-container">
+        
+        <!-- Left Side: Heading & Button -->
+        <div class="cta-text">
+          <h2>Ready to Turn Your Scrap into Cash?</h2>
+          <p>Get in touch with us today for a free, no-obligation quotation. Our team is ready to provide you with the best market rates.</p>
+          <a href="contact.html" class="cta-btn">
+            <i class="fas fa-file-invoice"></i> Request a Quotation
+          </a>
+        </div>
+
+        <!-- Right Side: Glassmorphism Contact Card -->
+        <div class="contact-card">
+          <h3>Contact Information</h3>
+          
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+            <div class="contact-details">
+              <span>Call Us</span>
+              <strong>+1 (800) 555-SCRP</strong>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-details">
+              <span>Email Us</span>
+              <strong>info@scraprecycle.com</strong>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="contact-details">
+              <span>Visit Us</span>
+              <strong>123 Recycling Way, Green City</strong>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      
+      <!-- Column 1: Company Info -->
+      <div class="footer-col">
+        <a href="index.html" class="footer-logo">
+          <div class="logo-icon"><img src="images/logo.png" alt="Scrap Recycle Logo"></div>
+          <div class="logo-text">
+            <div class="logo-main">SCRAP <span>RECYCLE</span></div>
+          </div>
+        </a>
+        <p class="footer-about">
+          Leading the way in responsible scrap buying and recycling. We help businesses and individuals turn waste into value while protecting the environment.
+        </p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links -->
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="contact.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Materials -->
+      <div class="footer-col">
+        <h3>Materials</h3>
+        <ul class="footer-links">
+          <li><a href="scrap material.html">Scrap Metal</a></li>
+          <li><a href="scrap material.html">Plastics</a></li>
+          <li><a href="scrap material.html">Paper & Cardboard</a></li>
+          <li><a href="scrap material.html">E-Waste</a></li>
+          <li><a href="scrap material.html">Copper & Aluminum</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Contact (Far Right) -->
+      <div class="footer-col">
+        <h3>Contact Us</h3>
+        <ul class="footer-contact">
+          <li>
+            <i class="fas fa-map-marker-alt"></i>
+            <span>123 Recycling Way, Green City, GC 45678</span>
+          </li>
+          <li>
+            <i class="fas fa-phone-alt"></i>
+            <span>+1 (800) 555-SCRP</span>
+          </li>
+          <li>
+            <i class="fas fa-envelope"></i>
+            <span>info@scraprecycle.com</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="copyright">
+        &copy; 2024 Scrap Recycle. All rights reserved.
+      </div>
+      <div class="footer-bottom-links">
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // ---------- DARK MODE ----------
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') {
+        htmlEl.setAttribute('data-theme', 'dark');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+      } else {
+        htmlEl.setAttribute('data-theme', 'light');
+        themeIcon.classList.replace('fa-sun', 'fa-moon');
+      }
+
+      themeToggle.addEventListener('click', () => {
+        if (htmlEl.getAttribute('data-theme') === 'dark') {
+          htmlEl.setAttribute('data-theme', 'light');
+          themeIcon.classList.replace('fa-sun', 'fa-moon');
+          localStorage.setItem('theme', 'light');
+        } else {
+          htmlEl.setAttribute('data-theme', 'dark');
+          themeIcon.classList.replace('fa-moon', 'fa-sun');
+          localStorage.setItem('theme', 'dark');
+        }
+      });
+
+      // ---------- RTL / LTR TOGGLE ----------
+      const rtlToggle = document.getElementById('rtlToggle');
+      
+      if (!htmlEl.getAttribute('dir')) htmlEl.setAttribute('dir', 'ltr');
+
+      rtlToggle.addEventListener('click', () => {
+        if (htmlEl.getAttribute('dir') === 'rtl') {
+          htmlEl.setAttribute('dir', 'ltr');
+        } else {
+          htmlEl.setAttribute('dir', 'rtl');
+        }
+      });
+
+      // ---------- MOBILE HAMBURGER MENU ----------
+      const hamburger = document.getElementById('hamburger');
+      const navMenu = document.getElementById('navMenu');
+      const navOverlay = document.getElementById('navOverlay');
+
+      function closeMenu() {
+        navMenu.classList.remove('active');
+        if (navOverlay) navOverlay.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+        const icon = hamburger.querySelector('i');
+        if (icon) icon.classList.replace('fa-times', 'fa-bars');
+      }
+
+      hamburger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = navMenu.classList.toggle('active');
+        if (navOverlay) navOverlay.classList.toggle('active', isOpen);
+        hamburger.setAttribute('aria-expanded', isOpen);
+
+        const icon = hamburger.querySelector('i');
+        if (icon) {
+          if (isOpen) {
+            icon.classList.replace('fa-bars', 'fa-times');
+          } else {
+            icon.classList.replace('fa-times', 'fa-bars');
+          }
+        }
+      });
+
+      if (navOverlay) {
+        navOverlay.addEventListener('click', closeMenu);
+      }
+
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+
+      // Highlight active nav link based on current page URL
+      const currentPath = window.location.pathname.split('/').pop().toLowerCase() || 'index.html';
+      document.querySelectorAll('.nav-links li a').forEach(link => {
+        const rawHref = link.getAttribute('href');
+        if (!rawHref) return;
+        const linkPath = decodeURIComponent(rawHref).split('/').pop().toLowerCase();
+        if (linkPath === currentPath || (currentPath === '' && linkPath === 'index.html')) {
+          link.classList.add('active');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

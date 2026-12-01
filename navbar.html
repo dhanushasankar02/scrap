@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scrap Recycle · Navbar & Footer</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- RESET & VARIABLES ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    :root {
+      --bg-primary: #ffffff;
+      --bg-navbar: #ffffff;
+      --bg-footer: #f4f9f4; /* Very light green tint */
+      --text-primary: #1e2e1e;
+      --text-secondary: #2d4a2d;
+      --text-muted: #5a7a5a;
+      --accent-green: #1e7a3c;
+      --accent-green-light: #2e9e4f;
+      --border-light: #d0e0d0;
+      --shadow-sm: 0 4px 12px rgba(0, 30, 0, 0.05);
+      --btn-text: #ffffff;
+      --nav-hover-bg: #e9f3e9;
+      --logo-icon-bg: #e1f0e1;
+    }
+
+    html[data-theme="dark"] {
+      --bg-primary: #121c12;
+      --bg-navbar: #0e1a0e;
+      --bg-footer: #0a140a; /* Deeper dark green */
+      --text-primary: #e2f0e2;
+      --text-secondary: #c0dcc0;
+      --text-muted: #8aaa8a;
+      --accent-green: #3fa963;
+      --accent-green-light: #5bc47e;
+      --border-light: #2d4a2d;
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.6);
+      --btn-text: #0a140a;
+      --nav-hover-bg: #1e3320;
+      --logo-icon-bg: #1e3a1e;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.2s ease;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ----- NAVBAR BASE ----- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background-color: var(--bg-navbar);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      z-index: 1000;
+      padding: 0.75rem 1.5rem;
+      transition: background-color 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1440px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+      z-index: 2;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      background: var(--logo-icon-bg);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-green);
+      font-size: 1.6rem;
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      padding: 3px;
+    }
+
+    .logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .logo-main { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.5px; color: var(--text-primary); }
+    .logo-main span { color: var(--accent-green); }
+    .logo-tagline { font-size: 0.6rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--text-secondary); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      list-style: none;
+      margin: 0 1rem;
+      transition: all 0.2s;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 30px;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links li a:hover,
+    .nav-links li a.active {
+      background-color: var(--nav-hover-bg);
+      color: var(--accent-green);
+    }
+
+    .nav-links li a.active {
+      font-weight: 700;
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+
+    .quote-btn {
+      background-color: var(--accent-green);
+      color: var(--btn-text) !important;
+      font-weight: 600;
+      padding: 0.6rem 1.2rem !important;
+      border-radius: 40px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 10px rgba(30, 122, 60, 0.25);
+      transition: background 0.2s, transform 0.1s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quote-btn:hover { background-color: var(--accent-green-light); transform: translateY(-1px); }
+
+    .toggle-group { display: flex; gap: 0.5rem; align-items: center; }
+
+    .toggle-btn {
+      background: transparent;
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .toggle-btn:hover { background-color: var(--nav-hover-bg); border-color: var(--accent-green); color: var(--accent-green); }
+
+    .hamburger {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      width: 44px;
+      height: 44px;
+      border-radius: 40px;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    /* ----- MAIN CONTENT (Demo) ----- */
+    .page-content {
+      flex: 1; /* Pushes footer to bottom */
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+      width: 100%;
+    }
+    .page-content h1 { margin-bottom: 1rem; color: var(--text-primary); }
+    .page-content p { line-height: 1.6; color: var(--text-secondary); margin-bottom: 1rem; }
+
+    /* ----- FOOTER ----- */
+    .site-footer {
+      background-color: var(--bg-footer);
+      border-top: 1px solid var(--border-light);
+      padding: 4rem 2rem 1.5rem;
+      margin-top: auto;
+      transition: background-color 0.25s, border-color 0.25s;
+    }
+
+    .footer-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      /* Updated Grid Order: 4 Columns */
+      grid-template-columns: 2fr 1fr 1fr 1.5fr; 
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-col h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      color: var(--text-primary);
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    /* Green accent line under headers */
+    .footer-col h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background-color: var(--accent-green);
+      border-radius: 2px;
+    }
+
+    [dir="rtl"] .footer-col h3::after {
+      left: auto;
+      right: 0;
+    }
+
+    /* Footer Logo */
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+      text-decoration: none;
+    }
+
+    .footer-logo .logo-icon {
+      width: 36px;
+      height: 36px;
+      font-size: 1.3rem;
+      background: var(--bg-primary);
+    }
+    
+    .footer-logo .logo-main {
+      font-size: 1.2rem;
+    }
+
+    .footer-about {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: var(--bg-primary);
+      color: var(--text-secondary);
+      text-decoration: none;
+      border: 1px solid var(--border-light);
+      transition: all 0.2s;
+    }
+
+    .social-links a:hover {
+      background-color: var(--accent-green);
+      color: #fff;
+      border-color: var(--accent-green);
+      transform: translateY(-2px);
+    }
+
+    /* Footer Links */
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      transition: color 0.2s, padding 0.2s;
+      display: inline-block;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-green);
+      padding-left: 4px;
+    }
+
+    [dir="rtl"] .footer-links a:hover {
+      padding-left: 0;
+      padding-right: 4px;
+    }
+
+    /* Footer Contact */
+    .footer-contact li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .footer-contact i {
+      color: var(--accent-green);
+      font-size: 1.1rem;
+      margin-top: 2px;
+    }
+
+    /* Footer Bottom */
+    .footer-bottom {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-bottom-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-bottom-links a:hover {
+      color: var(--accent-green);
+    }
+
+    .nav-menu { display: contents; }
+    .nav-overlay { display: none; }
+
+    /* ----- RESPONSIVE ----- */
+    @media screen and (max-width: 992px) {
+      .nav-container { flex-wrap: wrap; }
+      .logo-area { order: 1; }
+      .hamburger { display: flex; order: 2; margin-left: auto; position: relative; z-index: 1002; }
+      [dir="rtl"] .hamburger { margin-left: 0; margin-right: auto; }
+
+      .nav-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+      }
+
+      .nav-overlay.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .nav-menu {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 300px;
+        max-width: 85vw;
+        height: 100vh;
+        background-color: var(--bg-navbar);
+        border-left: 1px solid var(--border-light);
+        box-shadow: -8px 0 24px rgba(0, 0, 0, 0.18);
+        padding: 5.5rem 1.25rem 2rem;
+        gap: 1rem;
+        overflow-y: auto;
+        z-index: 1001;
+        transform: translateX(100%);
+        visibility: hidden;
+        pointer-events: none;
+        transition: transform 0.3s ease, visibility 0.3s ease;
+      }
+
+      .nav-menu.active {
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .nav-links {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 0.25rem;
+        margin: 0;
+        padding: 0;
+      }
+      .nav-links li { width: 100%; }
+      .nav-links li a { display: block; padding: 0.8rem 1.2rem; border-radius: 12px; }
+
+      .nav-actions {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        align-items: stretch;
+        gap: 0.8rem;
+        margin-top: 0.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border-light);
+      }
+
+      .quote-btn { justify-content: center; padding: 0.8rem 1.2rem !important; }
+      .nav-actions .quote-btn span { display: inline; }
+      .toggle-group { justify-content: center; gap: 1rem; width: 100%; }
+      .toggle-btn { width: 48px; height: 48px; }
+
+      /* Footer Grid becomes 2 columns */
+      .footer-container {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media screen and (max-width: 600px) {
+      .quote-btn span { display: none; }
+      .quote-btn i { margin: 0; font-size: 1.2rem; }
+      .logo-main { font-size: 1.1rem; }
+      .logo-icon { width: 38px; height: 38px; }
+
+      /* Footer Grid becomes 1 column */
+      .footer-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="mainNavbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo-area">
+        <div class="logo-icon"><img src="images/logo.png" alt="Scrap Recycle Logo"></div>
+        <div class="logo-text">
+          <div class="logo-main">SCRAP <span>RECYCLE</span></div>
+          <div class="logo-tagline">BUY • SELL • RECYCLE</div>
+        </div>
+      </a>
+
+      <div class="nav-overlay" id="navOverlay"></div>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="scrap material.html">Scrap Materials</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+
+        <div class="nav-actions" id="navActions">
+          <a href="contact.html" class="quote-btn">
+            <i class="fas fa-file-invoice"></i> <span>Request a Quote</span>
+          </a>
+          <div class="toggle-group">
+            <button class="toggle-btn" id="themeToggle" aria-label="Toggle dark mode">
+              <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            <button class="toggle-btn" id="rtlToggle" aria-label="Toggle RTL/LTR">
+              <i class="fas fa-arrow-right-arrow-left" id="rtlIcon"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="page-content">
+    <h1>Responsive Navbar & Footer</h1>
+    <p>This page includes a fully responsive footer. The Contact section is now correctly positioned on the far right (Column 4). The layout fully supports Dark Mode and RTL/LTR toggles. Scroll down to view the footer, and try toggling the dark mode and direction buttons in the navbar to see everything adapt.</p>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      
+      <!-- Column 1: Company Info (Far Left) -->
+      <div class="footer-col">
+        <a href="index.html" class="footer-logo">
+          <div class="logo-icon"><img src="images/logo.png" alt="Scrap Recycle Logo"></div>
+          <div class="logo-text">
+            <div class="logo-main">SCRAP <span>RECYCLE</span></div>
+          </div>
+        </a>
+        <p class="footer-about">
+          Leading the way in responsible scrap buying and recycling. We help businesses and individuals turn waste into value while protecting the environment.
+        </p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links (Middle Left) -->
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="contact.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Materials (Middle Right) -->
+      <div class="footer-col">
+        <h3>Materials</h3>
+        <ul class="footer-links">
+          <li><a href="scrap material.html">Scrap Metal</a></li>
+          <li><a href="scrap material.html">Plastics</a></li>
+          <li><a href="scrap material.html">Paper & Cardboard</a></li>
+          <li><a href="scrap material.html">E-Waste</a></li>
+          <li><a href="scrap material.html">Copper & Aluminum</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Contact (Far Right) -->
+      <div class="footer-col">
+        <h3>Contact Us</h3>
+        <ul class="footer-contact">
+          <li>
+            <i class="fas fa-map-marker-alt"></i>
+            <span>123 Recycling Way, Green City, GC 45678</span>
+          </li>
+          <li>
+            <i class="fas fa-phone-alt"></i>
+            <span>+1 (800) 555-SCRP</span>
+          </li>
+          <li>
+            <i class="fas fa-envelope"></i>
+            <span>info@scraprecycle.com</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="copyright">
+        &copy; 2024 Scrap Recycle. All rights reserved.
+      </div>
+      <div class="footer-bottom-links">
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // ---------- DARK MODE ----------
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') {
+        htmlEl.setAttribute('data-theme', 'dark');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+      } else {
+        htmlEl.setAttribute('data-theme', 'light');
+        themeIcon.classList.replace('fa-sun', 'fa-moon');
+      }
+
+      themeToggle.addEventListener('click', () => {
+        if (htmlEl.getAttribute('data-theme') === 'dark') {
+          htmlEl.setAttribute('data-theme', 'light');
+          themeIcon.classList.replace('fa-sun', 'fa-moon');
+          localStorage.setItem('theme', 'light');
+        } else {
+          htmlEl.setAttribute('data-theme', 'dark');
+          themeIcon.classList.replace('fa-moon', 'fa-sun');
+          localStorage.setItem('theme', 'dark');
+        }
+      });
+
+      // ---------- RTL / LTR TOGGLE ----------
+      const rtlToggle = document.getElementById('rtlToggle');
+      
+      if (!htmlEl.getAttribute('dir')) htmlEl.setAttribute('dir', 'ltr');
+
+      rtlToggle.addEventListener('click', () => {
+        if (htmlEl.getAttribute('dir') === 'rtl') {
+          htmlEl.setAttribute('dir', 'ltr');
+        } else {
+          htmlEl.setAttribute('dir', 'rtl');
+        }
+      });
+
+      // ---------- MOBILE HAMBURGER MENU ----------
+      const hamburger = document.getElementById('hamburger');
+      const navMenu = document.getElementById('navMenu');
+      const navOverlay = document.getElementById('navOverlay');
+
+      function closeMenu() {
+        navMenu.classList.remove('active');
+        if (navOverlay) navOverlay.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+        const icon = hamburger.querySelector('i');
+        if (icon) icon.classList.replace('fa-times', 'fa-bars');
+      }
+
+      hamburger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = navMenu.classList.toggle('active');
+        if (navOverlay) navOverlay.classList.toggle('active', isOpen);
+        hamburger.setAttribute('aria-expanded', isOpen);
+
+        const icon = hamburger.querySelector('i');
+        if (icon) {
+          if (isOpen) {
+            icon.classList.replace('fa-bars', 'fa-times');
+          } else {
+            icon.classList.replace('fa-times', 'fa-bars');
+          }
+        }
+      });
+
+      if (navOverlay) {
+        navOverlay.addEventListener('click', closeMenu);
+      }
+
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+
+      // Highlight active nav link based on current page URL
+      const currentPath = window.location.pathname.split('/').pop().toLowerCase() || 'index.html';
+      document.querySelectorAll('.nav-links li a').forEach(link => {
+        const rawHref = link.getAttribute('href');
+        if (!rawHref) return;
+        const linkPath = decodeURIComponent(rawHref).split('/').pop().toLowerCase();
+        if (linkPath === currentPath || (currentPath === '' && linkPath === 'index.html')) {
+          link.classList.add('active');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

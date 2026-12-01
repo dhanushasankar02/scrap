@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us · Scrap Recycle</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Framer Motion via ESM module -->
+  <script type="module">
+    import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/framer-motion@11.0.8/+esm";
+    window.motion = { animate, inView, stagger };
+  </script>
+
+  <style>
+    /* ----- RESET & VARIABLES ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    :root {
+      --bg-primary: #ffffff;
+      --bg-navbar: #ffffff;
+      --bg-footer: #f4f9f4;
+      --bg-card: #ffffff;
+      --bg-section-alt: #f8fbf8;
+      --text-primary: #1e2e1e;
+      --text-secondary: #2d4a2d;
+      --text-muted: #5a7a5a;
+      --accent-green: #1e7a3c;
+      --accent-green-light: #2e9e4f;
+      --border-light: #d0e0d0;
+      --shadow-sm: 0 4px 12px rgba(0, 30, 0, 0.05);
+      --shadow-md: 0 8px 24px rgba(0, 30, 0, 0.08);
+      --btn-text: #ffffff;
+      --nav-hover-bg: #e9f3e9;
+      --logo-icon-bg: #e1f0e1;
+    }
+
+    html[data-theme="dark"] {
+      --bg-primary: #121c12;
+      --bg-navbar: #0e1a0e;
+      --bg-footer: #0a140a;
+      --bg-card: #182818;
+      --bg-section-alt: #0c160c;
+      --text-primary: #e2f0e2;
+      --text-secondary: #c0dcc0;
+      --text-muted: #8aaa8a;
+      --accent-green: #3fa963;
+      --accent-green-light: #5bc47e;
+      --border-light: #2d4a2d;
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.6);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.8);
+      --btn-text: #0a140a;
+      --nav-hover-bg: #1e3320;
+      --logo-icon-bg: #1e3a1e;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.2s ease;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ----- NAVBAR (UNTOUCHED) ----- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background-color: var(--bg-navbar);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      z-index: 1000;
+      padding: 0.75rem 1.5rem;
+      transition: background-color 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1440px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+      z-index: 2;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      background: var(--logo-icon-bg);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-green);
+      font-size: 1.6rem;
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      padding: 3px;
+    }
+
+    .logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .logo-main { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.5px; color: var(--text-primary); }
+    .logo-main span { color: var(--accent-green); }
+    .logo-tagline { font-size: 0.6rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--text-secondary); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 1rem;
+      transition: all 0.2s;
+    }
+
+    .nav-links li a {
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 30px;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links li a:hover,
+    .nav-links li a.active {
+      background-color: var(--nav-hover-bg);
+      color: var(--accent-green);
+    }
+
+    .nav-links li a.active {
+      font-weight: 700;
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+
+    .quote-btn {
+      background-color: var(--accent-green);
+      color: var(--btn-text) !important;
+      font-weight: 600;
+      padding: 0.6rem 1.2rem !important;
+      border-radius: 40px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 10px rgba(30, 122, 60, 0.25);
+      transition: background 0.2s, transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quote-btn:hover { background-color: var(--accent-green-light); transform: translateY(-1px); }
+
+    .toggle-group { display: flex; gap: 0.5rem; align-items: center; }
+
+    .toggle-btn {
+      background: transparent;
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .toggle-btn:hover { background-color: var(--nav-hover-bg); border-color: var(--accent-green); color: var(--accent-green); }
+
+    .hamburger {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      width: 44px;
+      height: 44px;
+      border-radius: 40px;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    /* ==========================================
+       CONTACT US PAGE SPECIFIC STYLES
+       ========================================== */
+    
+    /* Section 1: Hero (Full Screen Background) */
+    .contact-hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .contact-hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .contact-hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .contact-hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(10, 20, 10, 0.75) 0%, rgba(10, 20, 10, 0.6) 100%);
+      z-index: 2;
+    }
+
+    .contact-hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      max-width: 800px;
+      padding: 0 2rem;
+      color: #ffffff;
+    }
+
+    .contact-hero-content h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      letter-spacing: -1px;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+
+    .contact-hero-content p {
+      font-size: 1.3rem;
+      line-height: 1.6;
+      opacity: 0.95;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    /* Section 2: Contact Cards (3-Column Grid) */
+    .contact-cards-section {
+      max-width: 1200px;
+      margin: -50px auto 5rem;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .contact-info-card {
+      background: var(--bg-card);
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-light);
+      transition: transform 0.3s;
+    }
+
+    .contact-info-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .contact-info-icon {
+      width: 70px;
+      height: 70px;
+      background: var(--logo-icon-bg);
+      color: var(--accent-green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 1.5rem;
+    }
+
+    .contact-info-card h3 {
+      font-size: 1.3rem;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-info-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-info-card .contact-detail {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent-green);
+      text-decoration: none;
+      display: block;
+    }
+
+    /* Section 3: Split Form & Map (50/50) */
+    .contact-form-map-section {
+      background-color: var(--bg-section-alt);
+      padding: 6rem 2rem;
+    }
+
+    .contact-split-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 4rem;
+      align-items: stretch;
+    }
+
+    /* Form Side */
+    .contact-form-wrap {
+      flex: 1;
+      background: var(--bg-card);
+      padding: 3rem;
+      border-radius: 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+    }
+
+    .contact-form-wrap h2 {
+      font-size: 2rem;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-form-wrap p {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-green);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .submit-btn {
+      background: var(--accent-green);
+      color: #ffffff;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      width: 100%;
+    }
+
+    .submit-btn:hover {
+      background: var(--accent-green-light);
+      transform: translateY(-2px);
+    }
+
+    /* Map Side */
+    .contact-map-wrap {
+      flex: 1;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+      position: relative;
+      min-height: 500px;
+    }
+
+    /* Overlay for dark mode map */
+    html[data-theme="dark"] .contact-map-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      pointer-events: none;
+    }
+
+    .contact-map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Section 4: WhatsApp Callout (Banner) */
+    .contact-whatsapp-banner {
+      max-width: 1200px;
+      margin: 5rem auto;
+      padding: 0 2rem;
+    }
+
+    .whatsapp-inner {
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      border-radius: 24px;
+      padding: 3rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .whatsapp-text h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .whatsapp-text p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .whatsapp-btn {
+      background: #ffffff;
+      color: #128C7E;
+      padding: 1rem 2.5rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s;
+    }
+
+    .whatsapp-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .whatsapp-btn i {
+      font-size: 1.5rem;
+    }
+
+    /* Section 5: Detailed Office Info (Minimalist Grid) */
+    .contact-office-details {
+      background-color: var(--bg-section-alt);
+      padding: 6rem 2rem;
+    }
+
+    .office-details-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .office-image {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      height: 400px;
+    }
+
+    .office-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .office-info-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .office-info-item {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .office-info-item i {
+      font-size: 1.4rem;
+      color: var(--accent-green);
+      background: var(--logo-icon-bg);
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border-radius: 12px;
+    }
+
+    .office-info-item h4 {
+      font-size: 1.2rem;
+      color: var(--text-primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .office-info-item p {
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Section 6: FAQ / Quick Support (Accordion Style Static) */
+    .contact-faq {
+      max-width: 900px;
+      margin: 6rem auto;
+      padding: 0 2rem;
+    }
+
+    .contact-faq h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      color: var(--text-primary);
+      margin-bottom: 3rem;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-icon {
+      color: var(--accent-green);
+      font-size: 1.5rem;
+      margin-top: 2px;
+    }
+
+    .faq-content h4 {
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .faq-content p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* ----- FOOTER (UNTOUCHED) ----- */
+    .site-footer {
+      background-color: var(--bg-footer);
+      border-top: 1px solid var(--border-light);
+      padding: 4rem 2rem 1.5rem;
+      transition: background-color 0.25s, border-color 0.25s;
+    }
+
+    .footer-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-col h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      color: var(--text-primary);
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    .footer-col h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background-color: var(--accent-green);
+      border-radius: 2px;
+    }
+
+    [dir="rtl"] .footer-col h3::after { left: auto; right: 0; }
+
+    .footer-logo { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
+    .footer-logo .logo-icon { width: 36px; height: 36px; font-size: 1.3rem; background: var(--bg-primary); }
+    .footer-logo .logo-main { font-size: 1.2rem; }
+
+    .footer-about {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-links { display: flex; gap: 0.8rem; }
+    .social-links a {
+      display: flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 50%;
+      background-color: var(--bg-primary); color: var(--text-secondary);
+      border: 1px solid var(--border-light); transition: all 0.2s;
+    }
+    .social-links a:hover { background-color: var(--accent-green); color: #fff; border-color: var(--accent-green); transform: translateY(-2px); }
+
+    .footer-links li { margin-bottom: 0.8rem; }
+    .footer-links a { color: var(--text-muted); font-size: 0.95rem; transition: color 0.2s, padding 0.2s; display: inline-block; }
+    .footer-links a:hover { color: var(--accent-green); padding-left: 4px; }
+    [dir="rtl"] .footer-links a:hover { padding-left: 0; padding-right: 4px; }
+
+    .footer-contact li {
+      display: flex; align-items: flex-start; gap: 0.8rem;
+      margin-bottom: 1rem; color: var(--text-muted);
+      font-size: 0.95rem; line-height: 1.5;
+    }
+    .footer-contact i { color: var(--accent-green); font-size: 1.1rem; margin-top: 2px; }
+
+    .footer-bottom {
+      max-width: 1440px; margin: 0 auto; padding-top: 1.5rem;
+      border-top: 1px solid var(--border-light); display: flex;
+      flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 1rem; font-size: 0.9rem; color: var(--text-muted);
+    }
+
+    .footer-bottom-links { display: flex; gap: 1.5rem; }
+    .footer-bottom-links a { color: var(--text-muted); transition: color 0.2s; }
+    .footer-bottom-links a:hover { color: var(--accent-green); }
+
+    .nav-menu { display: contents; }
+    .nav-overlay { display: none; }
+
+    /* ----- RESPONSIVE (General) ----- */
+    @media screen and (max-width: 992px) {
+      .nav-container { flex-wrap: wrap; }
+      .logo-area { order: 1; }
+      .hamburger { display: flex; order: 2; margin-left: auto; position: relative; z-index: 1002; }
+      [dir="rtl"] .hamburger { margin-left: 0; margin-right: auto; }
+
+      .nav-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+      }
+
+      .nav-overlay.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .nav-menu {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 300px;
+        max-width: 85vw;
+        height: 100vh;
+        background-color: var(--bg-navbar);
+        border-left: 1px solid var(--border-light);
+        box-shadow: -8px 0 24px rgba(0, 0, 0, 0.18);
+        padding: 5.5rem 1.25rem 2rem;
+        gap: 1rem;
+        overflow-y: auto;
+        z-index: 1001;
+        transform: translateX(100%);
+        visibility: hidden;
+        pointer-events: none;
+        transition: transform 0.3s ease, visibility 0.3s ease;
+      }
+
+      .nav-menu.active {
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .nav-links {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 0.25rem;
+        margin: 0;
+        padding: 0;
+      }
+      .nav-links li { width: 100%; }
+      .nav-links li a { display: block; padding: 0.8rem 1.2rem; border-radius: 12px; }
+
+      .nav-actions {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        align-items: stretch;
+        gap: 0.8rem;
+        margin-top: 0.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border-light);
+      }
+      .quote-btn { justify-content: center; padding: 0.8rem 1.2rem !important; }
+      .nav-actions .quote-btn span { display: inline; }
+      .toggle-group { justify-content: center; gap: 1rem; width: 100%; }
+      .toggle-btn { width: 48px; height: 48px; }
+
+      .contact-hero-content h1 { font-size: 3rem; }
+      
+      .contact-cards-section { grid-template-columns: 1fr; margin-top: 2rem; }
+      .contact-split-container { flex-direction: column; }
+      .contact-map-wrap { min-height: 400px; }
+      
+      .whatsapp-inner { flex-direction: column; text-align: center; padding: 2rem; }
+      
+      .office-details-container { grid-template-columns: 1fr; }
+      .office-image { height: 300px; }
+
+      .footer-container { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media screen and (max-width: 600px) {
+      .quote-btn span { display: none; }
+      .quote-btn i { margin: 0; font-size: 1.2rem; }
+      .logo-main { font-size: 1.1rem; }
+      .logo-icon { width: 38px; height: 38px; }
+
+      .contact-hero-content h1 { font-size: 2.2rem; }
+      
+      .contact-form-wrap { padding: 1.5rem; }
+      
+      .faq-item { flex-direction: column; gap: 0.5rem; }
+
+      .footer-container { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="mainNavbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo-area">
+        <div class="logo-icon"><img src="images/logo.png" alt="Scrap Recycle Logo"></div>
+        <div class="logo-text">
+          <div class="logo-main">SCRAP <span>RECYCLE</span></div>
+          <div class="logo-tagline">BUY • SELL • RECYCLE</div>
+        </div>
+      </a>
+
+      <div class="nav-overlay" id="navOverlay"></div>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="scrap material.html">Scrap Materials</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="contact.html" class="active">Contact Us</a></li>
+        </ul>
+
+        <div class="nav-actions" id="navActions">
+          <a href="#form-map" class="quote-btn">
+            <i class="fas fa-file-invoice"></i> <span>Request a Quote</span>
+          </a>
+          <div class="toggle-group">
+            <button class="toggle-btn" id="themeToggle" aria-label="Toggle dark mode">
+              <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            <button class="toggle-btn" id="rtlToggle" aria-label="Toggle RTL/LTR">
+              <i class="fas fa-arrow-right-arrow-left" id="rtlIcon"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="home-wrapper">
+    
+    <!-- SECTION 1: FULL SCREEN HERO -->
+    <section class="contact-hero">
+      <div class="contact-hero-bg">
+        <img src="images/contact-hero.jpg" alt="Contact Scrap Recycle" />
+      </div>
+      <div class="contact-hero-overlay"></div>
+      <div class="contact-hero-content" data-motion="hero-fade-slide">
+        <h1>Let's Talk Scrap.</h1>
+        <p>Whether you have a massive industrial clearance or just a few items to recycle, our team is ready to assist you. Reach out today.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CONTACT CARDS (3-Column Grid) -->
+    <section class="contact-cards-section" id="contact-cards">
+      <div class="contact-info-card" data-motion="card-flip-up-1">
+        <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <h3>Visit Our HQ</h3>
+        <p>Gokul R | Founder</p>
+        <span class="contact-detail">Hosur, Tamil Nadu</span>
+      </div>
+      <div class="contact-info-card" data-motion="card-flip-up-2">
+        <div class="contact-info-icon"><i class="fas fa-phone"></i></div>
+        <h3>Call Us</h3>
+        <p>Direct contact with our team.</p>
+        <a href="tel:+917904708875" class="contact-detail">+91 79047 08875</a>
+      </div>
+      <div class="contact-info-card" data-motion="card-flip-up-3">
+        <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+        <h3>Email Us</h3>
+        <p>We'll respond within 24 hours.</p>
+        <a href="mailto:asscrapsolution@gmail.com" class="contact-detail">asscrapsolution@gmail.com</a>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SPLIT FORM & MAP (50/50) -->
+    <section class="contact-form-map-section" id="form-map">
+      <div class="contact-split-container">
+        
+        <!-- Form Side -->
+        <div class="contact-form-wrap" data-motion="form-slide-left">
+          <h2>Send a Message</h2>
+          <p>Fill out the form below and our team will get back to you immediately.</p>
+          <form>
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="John Doe" required />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="john@example.com" required />
+            </div>
+            <div class="form-group">
+              <label>Subject / Scrap Type</label>
+              <input type="text" placeholder="e.g., Copper wire clearance" required />
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea placeholder="Tell us about the scrap you have..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message</button>
+          </form>
+        </div>
+
+        <!-- Map Side -->
+        <div class="contact-map-wrap" data-motion="map-slide-right">
+          <!-- Replace with your exact Google Maps embed link -->
+          <iframe 
+            src="https://maps.google.com/maps?q=Hosur,%20Tamil%20Nadu&t=&z=13&ie=UTF8&iwloc=&output=embed" 
+            allowfullscreen="" 
+            loading="lazy">
+          </iframe>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: WHATSAPP CALLOUT (Banner) -->
+    <section class="contact-whatsapp-banner" id="whatsapp">
+      <div class="whatsapp-inner" data-motion="whatsapp-zoom">
+        <div class="whatsapp-text">
+          <h2>Need a faster response?</h2>
+          <p>Message us directly on WhatsApp for immediate assistance and quick quotes.</p>
+        </div>
+        <a href="https://wa.me/917904708875" class="whatsapp-btn" target="_blank">
+          <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 5: DETAILED OFFICE INFO (Minimalist Grid) -->
+    <section class="contact-office-details" id="office">
+      <div class="office-details-container">
+        <div class="office-image" data-motion="office-img-reveal">
+          <img src="images/office-building.jpg" alt="Scrap Recycle Office" />
+        </div>
+        <div class="office-info-grid" data-motion="office-info-stagger">
+          <div class="office-info-item">
+            <i class="fas fa-building"></i>
+            <div>
+              <h4>Head Office</h4>
+              <p>Gokul R (Founder)<br>Hosur, Tamil Nadu</p>
+            </div>
+          </div>
+          <div class="office-info-item">
+            <i class="fas fa-globe"></i>
+            <div>
+              <h4>Website &amp; Email</h4>
+              <p>asscrapsolution.com<br>asscrapsolution@gmail.com</p>
+            </div>
+          </div>
+          <div class="office-info-item">
+            <i class="fas fa-phone"></i>
+            <div>
+              <h4>Direct Line</h4>
+              <p>+91 79047 08875</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: FAQ / QUICK SUPPORT (Accordion Style Static) -->
+    <section class="contact-faq" id="faq">
+      <h2 data-motion="faq-title-fade">Common Inquiries</h2>
+      <div class="faq-item" data-motion="faq-item-pop-1">
+        <i class="fas fa-question-circle faq-icon"></i>
+        <div class="faq-content">
+          <h4>How quickly can you arrange a pickup?</h4>
+          <p>For standard loads, we usually schedule pickups within 24-48 hours. For emergency industrial clearances, we can often mobilize same-day.</p>
+        </div>
+      </div>
+      <div class="faq-item" data-motion="faq-item-pop-2">
+        <i class="fas fa-question-circle faq-icon"></i>
+        <div class="faq-content">
+          <h4>Do you charge for scrap collection?</h4>
+          <p>For high-value metals (copper, brass, aluminium), pickup is always free, and we pay you. For low-value bulky items, a small transport fee may apply.</p>
+        </div>
+      </div>
+      <div class="faq-item" data-motion="faq-item-pop-3">
+        <i class="fas fa-question-circle faq-icon"></i>
+        <div class="faq-content">
+          <h4>What areas do you service?</h4>
+          <p>We operate nationwide. Our logistics fleet is fully equipped to handle pickups in remote industrial zones as well as city centers.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER (UNTOUCHED) ========== -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      
+      <div class="footer-col">
+        <a href="index.html" class="footer-logo">
+          <div class="logo-icon"><img src="images/logo.png" alt="Scrap Recycle Logo"></div>
+          <div class="logo-text">
+            <div class="logo-main">SCRAP <span>RECYCLE</span></div>
+          </div>
+        </a>
+        <p class="footer-about">
+          Leading the way in responsible scrap buying and recycling. We help businesses and individuals turn waste into value while protecting the environment.
+        </p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="contact.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Materials</h3>
+        <ul class="footer-links">
+          <li><a href="scrap material.html">Scrap Metal</a></li>
+          <li><a href="scrap material.html">Plastics</a></li>
+          <li><a href="scrap material.html">Paper & Cardboard</a></li>
+          <li><a href="scrap material.html">E-Waste</a></li>
+          <li><a href="scrap material.html">Copper & Aluminum</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact Us</h3>
+        <ul class="footer-contact">
+          <li>
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Hosur, Tamil Nadu</span>
+          </li>
+          <li>
+            <i class="fas fa-phone-alt"></i>
+            <span>+91 79047 08875</span>
+          </li>
+          <li>
+            <i class="fas fa-envelope"></i>
+            <span>asscrapsolution@gmail.com</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="copyright">
+        &copy; 2024 Scrap Recycle. All rights reserved.
+      </div>
+      <div class="footer-bottom-links">
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Framer Motion Setup & Scripts -->
+  <script>
+    (function() {
+      // ---------- DARK MODE ----------
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') {
+        htmlEl.setAttribute('data-theme', 'dark');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+      } else {
+        htmlEl.setAttribute('data-theme', 'light');
+        themeIcon.classList.replace('fa-sun', 'fa-moon');
+      }
+
+      themeToggle.addEventListener('click', () => {
+        if (htmlEl.getAttribute('data-theme') === 'dark') {
+          htmlEl.setAttribute('data-theme', 'light');
+          themeIcon.classList.replace('fa-sun', 'fa-moon');
+          localStorage.setItem('theme', 'light');
+        } else {
+          htmlEl.setAttribute('data-theme', 'dark');
+          themeIcon.classList.replace('fa-moon', 'fa-sun');
+          localStorage.setItem('theme', 'dark');
+        }
+      });
+
+      // ---------- RTL / LTR TOGGLE ----------
+      const rtlToggle = document.getElementById('rtlToggle');
+      if (!htmlEl.getAttribute('dir')) htmlEl.setAttribute('dir', 'ltr');
+      rtlToggle.addEventListener('click', () => {
+        if (htmlEl.getAttribute('dir') === 'rtl') {
+          htmlEl.setAttribute('dir', 'ltr');
+        } else {
+          htmlEl.setAttribute('dir', 'rtl');
+        }
+      });
+
+      // ---------- MOBILE HAMBURGER MENU ----------
+      const hamburger = document.getElementById('hamburger');
+      const navMenu = document.getElementById('navMenu');
+      const navOverlay = document.getElementById('navOverlay');
+
+      function closeMenu() {
+        navMenu.classList.remove('active');
+        if (navOverlay) navOverlay.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+        const icon = hamburger.querySelector('i');
+        if (icon) icon.classList.replace('fa-times', 'fa-bars');
+      }
+
+      hamburger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = navMenu.classList.toggle('active');
+        if (navOverlay) navOverlay.classList.toggle('active', isOpen);
+        hamburger.setAttribute('aria-expanded', isOpen);
+
+        const icon = hamburger.querySelector('i');
+        if (icon) {
+          if (isOpen) {
+            icon.classList.replace('fa-bars', 'fa-times');
+          } else {
+            icon.classList.replace('fa-times', 'fa-bars');
+          }
+        }
+      });
+
+      if (navOverlay) {
+        navOverlay.addEventListener('click', closeMenu);
+      }
+
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+
+      // Highlight active nav link based on current page URL
+      const currentPath = window.location.pathname.split('/').pop().toLowerCase() || 'index.html';
+      document.querySelectorAll('.nav-links li a').forEach(link => {
+        const rawHref = link.getAttribute('href');
+        if (!rawHref) return;
+        const linkPath = decodeURIComponent(rawHref).split('/').pop().toLowerCase();
+        if (linkPath === currentPath || (currentPath === '' && linkPath === 'index.html')) {
+          link.classList.add('active');
+        }
+      });
+    })();
+
+    // ---------- FRAMER MOTION ANIMATIONS (Contact Page Unique) ----------
+    window.addEventListener('load', () => {
+      if (!window.motion) return;
+      const { animate, inView, stagger } = window.motion;
+      const animConfig = { duration: 0.8, ease: "easeOut" };
+
+      // Hero Fade & Slide
+      inView("[data-motion='hero-fade-slide']", (el) => {
+        animate(el, { opacity: [0, 1], y: [40, 0] }, { duration: 1, ease: "easeOut", delay: 0.2 });
+      }, { margin: "-10%" });
+
+      // Contact Cards (Flip Up)
+      inView("[data-motion='card-flip-up-1']", (el) => {
+        animate(el, { opacity: [0, 1], rotateX: [90, 0], y: [30, 0] }, { duration: 0.8, ease: "easeOut" });
+      }, { margin: "-10%" });
+      inView("[data-motion='card-flip-up-2']", (el) => {
+        animate(el, { opacity: [0, 1], rotateX: [90, 0], y: [30, 0] }, { delay: 0.15, duration: 0.8, ease: "easeOut" });
+      }, { margin: "-10%" });
+      inView("[data-motion='card-flip-up-3']", (el) => {
+        animate(el, { opacity: [0, 1], rotateX: [90, 0], y: [30, 0] }, { delay: 0.3, duration: 0.8, ease: "easeOut" });
+      }, { margin: "-10%" });
+
+      // Form & Map (Slide In from Sides)
+      inView("[data-motion='form-slide-left']", (el) => {
+        animate(el, { opacity: [0, 1], x: [-60, 0] }, animConfig);
+      }, { margin: "-10%" });
+      inView("[data-motion='map-slide-right']", (el) => {
+        animate(el, { opacity: [0, 1], x: [60, 0] }, animConfig);
+      }, { margin: "-10%" });
+
+      // WhatsApp Banner (Zoom In)
+      inView("[data-motion='whatsapp-zoom']", (el) => {
+        animate(el, { opacity: [0, 1], scale: [0.95, 1] }, { duration: 0.8, ease: "easeOut" });
+      }, { margin: "-10%" });
+
+      // Office Image (Reveal)
+      inView("[data-motion='office-img-reveal']", (el) => {
+        animate(el, { opacity: [0, 1], scale: [1.05, 1] }, { duration: 1.2, ease: "easeOut" });
+      }, { margin: "-10%" });
+
+      // Office Info Stagger
+      inView("[data-motion='office-info-stagger']", (el) => {
+        animate(el.children, { opacity: [0, 1], x: [30, 0] }, { delay: stagger(0.2), ...animConfig });
+      }, { margin: "-10%" });
+
+      // FAQ Title
+      inView("[data-motion='faq-title-fade']", (el) => {
+        animate(el, { opacity: [0, 1], y: [-20, 0] }, animConfig);
+      }, { margin: "-10%" });
+
+      // FAQ Items (Pop Up)
+      inView("[data-motion='faq-item-pop-1']", (el) => {
+        animate(el, { opacity: [0, 1], scale: [0.95, 1] }, { duration: 0.6, ease: "backOut" });
+      }, { margin: "-10%" });
+      inView("[data-motion='faq-item-pop-2']", (el) => {
+        animate(el, { opacity: [0, 1], scale: [0.95, 1] }, { delay: 0.15, duration: 0.6, ease: "backOut" });
+      }, { margin: "-10%" });
+      inView("[data-motion='faq-item-pop-3']", (el) => {
+        animate(el, { opacity: [0, 1], scale: [0.95, 1] }, { delay: 0.3, duration: 0.6, ease: "backOut" });
+      }, { margin: "-10%" });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us · Scrap Recycle</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Framer Motion via ESM module -->
+  <script type="module">
+    import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/framer-motion@11.0.8/+esm";
+    window.motion = { animate, inView, stagger };
+  </script>
+
+  <style>
+    /* ----- RESET & VARIABLES ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    :root {
+      --bg-primary: #ffffff;
+      --bg-navbar: #ffffff;
+      --bg-footer: #f4f9f4;
+      --bg-card: #ffffff;
+      --bg-section-alt: #f8fbf8;
+      --text-primary: #1e2e1e;
+      --text-secondary: #2d4a2d;
+      --text-muted: #5a7a5a;
+      --accent-green: #1e7a3c;
+      --accent-green-light: #2e9e4f;
+      --border-light: #d0e0d0;
+      --shadow-sm: 0 4px 12px rgba(0, 30, 0, 0.05);
+      --shadow-md: 0 8px 24px rgba(0, 30, 0, 0.08);
+      --btn-text: #ffffff;
+      --nav-hover-bg: #e9f3e9;
+      --logo-icon-bg: #e1f0e1;
+    }
+
+    html[data-theme="dark"] {
+      --bg-primary: #121c12;
+      --bg-navbar: #0e1a0e;
+      --bg-footer: #0a140a;
+      --bg-card: #182818;
+      --bg-section-alt: #0c160c;
+      --text-primary: #e2f0e2;
+      --text-secondary: #c0dcc0;
+      --text-muted: #8aaa8a;
+      --accent-green: #3fa963;
+      --accent-green-light: #5bc47e;
+      --border-light: #2d4a2d;
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.6);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.8);
+      --btn-text: #0a140a;
+      --nav-hover-bg: #1e3320;
+      --logo-icon-bg: #1e3a1e;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.2s ease;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ----- NAVBAR (UNTOUCHED) ----- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background-color: var(--bg-navbar);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      z-index: 1000;
+      padding: 0.75rem 1.5rem;
+      transition: background-color 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1440px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+      z-index: 2;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      background: var(--logo-icon-bg);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-green);
+      font-size: 1.6rem;
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      padding: 3px;
+    }
+
+    .logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .logo-main { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.5px; color: var(--text-primary); }
+    .logo-main span { color: var(--accent-green); }
+    .logo-tagline { font-size: 0.6rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--text-secondary); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 1rem;
+      transition: all 0.2s;
+    }
+
+    .nav-links li a {
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 30px;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links li a:hover,
+    .nav-links li a.active {
+      background-color: var(--nav-hover-bg);
+      color: var(--accent-green);
+    }
+
+    .nav-links li a.active {
+      font-weight: 700;
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+
+    .quote-btn {
+      background-color: var(--accent-green);
+      color: var(--btn-text) !important;
+      font-weight: 600;
+      padding: 0.6rem 1.2rem !important;
+      border-radius: 40px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 10px rgba(30, 122, 60, 0.25);
+      transition: background 0.2s, transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quote-btn:hover { background-color: var(--accent-green-light); transform: translateY(-1px); }
+
+    .toggle-group { display: flex; gap: 0.5rem; align-items: center; }
+
+    .toggle-btn {
+      background: transparent;
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .toggle-btn:hover { background-color: var(--nav-hover-bg); border-color: var(--accent-green); color: var(--accent-green); }
+
+    .hamburger {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      width: 44px;
+      height: 44px;
+      border-radius: 40px;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    /* ==========================================
+       ABOUT US PAGE SPECIFIC STYLES
+       ========================================== */
+    
+    /* Section 1: Hero (Full Screen Background) */
+    .about-hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .about-hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .about-hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(10, 20, 10, 0.75) 0%, rgba(10, 20, 10, 0.5) 100%);
+      z-index: 2;
+    }
+
+    .about-hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      max-width: 900px;
+      padding: 0 2rem;
+      color: #ffffff;
+    }
+
+    .about-hero-content h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      letter-spacing: -1px;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+
+    .about-hero-content p {
+      font-size: 1.3rem;
+      line-height: 1.6;
+      opacity: 0.95;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+      margin-bottom: 2rem;
+    }
+
+    /* Section 2: Company Profile (Zig-Zag / Staggered Rows) */
+    .about-profile {
+      max-width: 1200px;
+      margin: 6rem auto;
+      padding: 0 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+    }
+
+    .profile-row {
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+    }
+
+    .profile-row:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    .profile-img {
+      flex: 1;
+      height: 400px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .profile-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-content {
+      flex: 1;
+    }
+
+    .profile-content h2 {
+      font-size: 2.2rem;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .profile-content p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .profile-stats {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .profile-stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .profile-stat-item h4 {
+      font-size: 2rem;
+      color: var(--accent-green);
+      font-weight: 800;
+    }
+
+    .profile-stat-item span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Section 3: Business Experience (Horizontal Bars / Timeline) */
+    .about-experience {
+      background-color: var(--bg-section-alt);
+      padding: 6rem 2rem;
+    }
+
+    .experience-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .experience-container h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      color: var(--text-primary);
+      margin-bottom: 3rem;
+    }
+
+    .exp-bar {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .exp-bar::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: var(--accent-green);
+    }
+
+    .exp-bar-info h4 {
+      font-size: 1.2rem;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .exp-bar-info p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .exp-bar-year {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent-green);
+    }
+
+    /* Section 4: Mission and Vision (Cards Side by Side) */
+    .about-mission {
+      max-width: 1200px;
+      margin: 6rem auto;
+      padding: 0 2rem;
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .mission-card {
+      padding: 3rem;
+      border-radius: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mission-card::after {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 150px;
+      height: 150px;
+      background: var(--logo-icon-bg);
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    .mission-card i {
+      font-size: 2.5rem;
+      color: var(--accent-green);
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .mission-card h3 {
+      font-size: 1.8rem;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .mission-card p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Section 5: Infrastructure (Image Grid / Masonry) */
+    .about-infra {
+      background-color: var(--bg-section-alt);
+      padding: 6rem 2rem;
+    }
+
+    .infra-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .infra-container h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      color: var(--text-primary);
+      margin-bottom: 3rem;
+    }
+
+    .infra-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 250px 250px;
+      gap: 1.5rem;
+    }
+
+    .infra-item {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .infra-item:first-child {
+      grid-row: span 2;
+    }
+
+    .infra-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .infra-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent 60%);
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+    }
+
+    .infra-overlay h3 {
+      color: #ffffff;
+      font-size: 1.2rem;
+    }
+
+    /* Section 6: Registration Details (Minimalist Card List) */
+    .about-registration {
+      max-width: 900px;
+      margin: 6rem auto;
+      padding: 0 2rem;
+    }
+
+    .reg-container {
+      background: var(--bg-card);
+      border-radius: 24px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .reg-header {
+      background: var(--accent-green);
+      padding: 2rem;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .reg-header h2 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .reg-header p {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    .reg-list {
+      padding: 1rem 2rem;
+    }
+
+    .reg-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .reg-item:last-child {
+      border-bottom: none;
+    }
+
+    .reg-label {
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .reg-label i {
+      color: var(--accent-green);
+      font-size: 1.2rem;
+      width: 20px;
+      text-align: center;
+    }
+
+    .reg-value {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* ----- FOOTER (UNTOUCHED) ----- */
+    .site-footer {
+      background-color: var(--bg-footer);
+      border-top: 1px solid var(--border-light);
+      padding: 4rem 2rem 1.5rem;
+      transition: background-color 0.25s, border-color 0.25s;
+    }
+
+    .footer-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-col h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      color: var(--text-primary);
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    .footer-col h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background-color: var(--accent-green);
+      border-radius: 2px;
+    }
+
+    [dir="rtl"] .footer-col h3::after { left: auto; right: 0; }
+
+    .footer-logo { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
+    .footer-logo .logo-icon { width: 36px; height: 36px; font-size: 1.3rem; background: var(--bg-primary); }
+    .footer-logo .logo-main { font-size: 1.2rem; }
+
+    .footer-about {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-links { display: flex; gap: 0.8rem; }
+    .social-links a {
+      display: flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 50%;
+      background-color: var(--bg-primary); color: var(--text-secondary);
+      border: 1px solid var(--border-light); transition: all 0.2s;
+    }
+    .social-links a:hover { background-color: var(--accent-green); color: #fff; border-color: var(--accent-green); transform: translateY(-2px); }
+
+    .footer-links li { margin-bottom: 0.8rem; }
+    .footer-links a { color: var(--text-muted); font-size: 0.95rem; transition: color 0.2s, padding 0.2s; display: inline-block; }
+    .footer-links a:hover { color: var(--accent-green); padding-left: 4px; }
+    [dir="rtl"] .footer-links a:hover { padding-left: 0; padding-right: 4px; }
+
+    .footer-contact li {
+      display: flex; align-items: flex-start; gap: 0.8rem;
+      margin-bottom: 1rem; color: var(--text-muted);
+      font-size: 0.95rem; line-height: 1.5;
+    }
+    .footer-contact i { color: var(--accent-green); font-size: 1.1rem; margin-top: 2px; }
+
+    .footer-bottom {
+      max-width: 1440px; margin: 0 auto; padding-top: 1.5rem;
+      border-top: 1px solid var(--border-light); display: flex;
+      flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 1rem; font-size: 0.9rem; color: var(--text-muted);
+    }
+
+    .footer-bottom-links { display: flex; gap: 1.5rem; }
+    .footer-bottom-links a { color: var(--text-muted); transition: color 0.2s; }
+    .footer-bottom-links a:hover { color: var(--accent-green); }
+
+    .nav-menu { display: contents; }
+    .nav-overlay { display: none; }
+
+    /* ----- RESPONSIVE (General) ----- */
+    @media screen and (max-width: 992px) {
+      .nav-container { flex-wrap: wrap; }
+      .logo-area { order: 1; }
+      .hamburger { display: flex; order: 2; margin-left: auto; position: relative; z-index: 1002; }
+      [dir="rtl"] .hamburger { margin-left: 0; margin-right: auto; }
+
+      .nav-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+      }
+
+      .nav-overlay.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .nav-menu {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 300px;
+        max-width: 85vw;
+        height: 100vh;
+        background-color: var(--bg-navbar);
+        border-left: 1px solid var(--border-light);
+        box-shadow: -8px 0 24px rgba(0, 0, 0, 0.18);
+        padding: 5.5rem 1.25rem 2rem;
+        gap: 1rem;
+        overflow-y: auto;
+        z-index: 1001;
+        transform: translateX(100%);
+        visibility: hidden;
+        pointer-events: none;
+        transition: transform 0.3s ease, visibility 0.3s ease;
+      }
+
+      .nav-menu.active {
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .nav-links {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 0.25rem;
+        margin: 0;
+        padding: 0;
+      }
+      .nav-links li { width: 100%; }
+      .nav-links li a { display: block; padding: 0.8rem 1.2rem; border-radius: 12px; }
+
+      .nav-actions {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        align-items: stretch;
+        gap: 0.8rem;
+        margin-top: 0.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border-light);
+      }
+      .quote-btn { justify-content: center; padding: 0.8rem 1.2rem !important; }
+      .nav-actions .quote-btn span { display: inline; }
+      .toggle-group { justify-content: center; gap: 1rem; width: 100%; }
+      .toggle-btn { width: 48px; height: 48px; }
+
+      .about-hero-content h1 { font-size: 3rem; }
+      .about-hero-content p { font-size: 1.1rem; }
+
+      .profile-row { flex-direction: column !important; gap: 2rem; }
+      .profile-img { height: 300px; width: 100%; }
+      .mission-grid { grid-template-columns: 1fr; }
+      .infra-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .infra-item:first-child { grid-column: span 2; grid-row: span 1; height: 300px; }
+
+      .footer-container { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media screen and (max-width: 600px) {
+      .quote-btn span { display: none; }
+      .quote-btn i { margin: 0; font-size: 1.2rem; }
+      .logo-main { font-size: 1.1rem; }
+      .logo-icon { width: 38px; height: 38px; }
+
+      .about-hero-content h1 { font-size: 2.2rem; }
+
+      .infra-grid { grid-template-columns: 1fr; }
+      .infra-item:first-child { grid-column: span 1; }
+      
+      .reg-item { flex-direction: column; gap: 0.5rem; }
+      
+      .footer-container { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="mainNavbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo-area">
+        <div class="logo-icon"><img src="images/logo.png" alt="Scrap Recycle Logo"></div>
+        <div class="logo-text">
+          <div class="logo-main">SCRAP <span>RECYCLE</span></div>
+          <div class="logo-tagline">BUY • SELL • RECYCLE</div>
+        </div>
+      </a>
+
+      <div class="nav-overlay" id="navOverlay"></div>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" class="active">About Us</a></li>
+          <li><a href="scrap material.html">Scrap Materials</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+
+        <div class="nav-actions" id="navActions">
+          <a href="contact.html" class="quote-btn">
+            <i class="fas fa-file-invoice"></i> <span>Request a Quote</span>
+          </a>
+          <div class="toggle-group">
+            <button class="toggle-btn" id="themeToggle" aria-label="Toggle dark mode">
+              <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            <button class="toggle-btn" id="rtlToggle" aria-label="Toggle RTL/LTR">
+              <i class="fas fa-arrow-right-arrow-left" id="rtlIcon"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="home-wrapper">
+    
+    <!-- SECTION 1: FULL SCREEN HERO -->
+    <section class="about-hero">
+      <div class="about-hero-bg">
+        <img src="images/about-hero.jpg" alt="About Scrap Recycle" />
+      </div>
+      <div class="about-hero-overlay"></div>
+      <div class="about-hero-content" data-motion="hero-zoom">
+        <h1>Driven by Purpose,<br>Defined by Trust.</h1>
+        <p>We are more than just a scrap company. We are environmental stewards, logistics experts, and your partners in building a sustainable, circular economy.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: COMPANY PROFILE (Zig-Zag Layout) -->
+    <section class="about-profile" id="profile">
+      <div class="profile-row">
+        <div class="profile-img" data-motion="profile-img-left">
+          <img src="images/company-profile-1.jpg" alt="Company Profile" />
+        </div>
+        <div class="profile-content" data-motion="profile-text-right">
+          <h2>Who We Are</h2>
+          <p>Founded with a vision to redefine waste management, Scrap Recycle has grown into a premier scrap buying and recycling enterprise. We operate at the intersection of industrial efficiency and environmental responsibility.</p>
+          <div class="profile-stats">
+            <div class="profile-stat-item">
+              <h4>15+</h4>
+              <span>Years Active</span>
+            </div>
+            <div class="profile-stat-item">
+              <h4>500+</h4>
+              <span>Industrial Clients</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-row">
+        <div class="profile-img" data-motion="profile-img-right">
+          <img src="images/company-profile-2.jpg" alt="Our Team" />
+        </div>
+        <div class="profile-content" data-motion="profile-text-left">
+          <h2>Our Expertise</h2>
+          <p>Our team comprises certified logistics managers, environmental scientists, and commodity traders. This multidisciplinary approach allows us to handle complex industrial clearances while ensuring maximum material recovery.</p>
+          <div class="profile-stats">
+            <div class="profile-stat-item">
+              <h4>1M+</h4>
+              <span>Tons Processed</span>
+            </div>
+            <div class="profile-stat-item">
+              <h4>100%</h4>
+              <span>Compliance Rate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: BUSINESS EXPERIENCE (Horizontal Timeline) -->
+    <section class="about-experience" id="experience">
+      <div class="experience-container">
+        <h2 data-motion="exp-title">A Track Record of Excellence</h2>
+        
+        <div class="exp-bar" data-motion="exp-bar-1">
+          <div class="exp-bar-info">
+            <h4>Global Expansion</h4>
+            <p>Opened international trading desk for ferrous and non-ferrous metals.</p>
+          </div>
+          <div class="exp-bar-year">2021</div>
+        </div>
+
+        <div class="exp-bar" data-motion="exp-bar-2">
+          <div class="exp-bar-info">
+            <h4>Facility Modernization</h4>
+            <p>Invested in state-of-the-art automated sorting technology.</p>
+          </div>
+          <div class="exp-bar-year">2018</div>
+        </div>
+
+        <div class="exp-bar" data-motion="exp-bar-3">
+          <div class="exp-bar-info">
+            <h4>ISO Certification</h4>
+            <p>Achieved ISO 14001 for environmental management systems.</p>
+          </div>
+          <div class="exp-bar-year">2015</div>
+        </div>
+
+        <div class="exp-bar" data-motion="exp-bar-4">
+          <div class="exp-bar-info">
+            <h4>Company Founded</h4>
+            <p>Started operations with a single recycling yard and a commitment to green practices.</p>
+          </div>
+          <div class="exp-bar-year">2008</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: MISSION AND VISION (Split Cards) -->
+    <section class="about-mission" id="mission">
+      <div class="mission-grid">
+        <div class="mission-card" data-motion="mission-card-left">
+          <i class="fas fa-bullseye"></i>
+          <h3>Our Mission</h3>
+          <p>To provide seamless, innovative, and responsible scrap management solutions that maximize economic value for our clients while minimizing environmental impact through rigorous recycling protocols.</p>
+        </div>
+        <div class="mission-card" data-motion="mission-card-right">
+          <i class="fas fa-eye"></i>
+          <h3>Our Vision</h3>
+          <p>To be the global benchmark for sustainable scrap processing, leading the transition towards a true circular economy where zero waste is the standard, not the exception.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: INFRASTRUCTURE (Masonry Grid) -->
+    <section class="about-infra" id="infrastructure">
+      <div class="infra-container">
+        <h2 data-motion="infra-title">Our Infrastructure</h2>
+        <div class="infra-grid">
+          <div class="infra-item" data-motion="infra-item-1">
+            <img src="images/infra-facility.jpg" alt="Main Facility" />
+            <div class="infra-overlay"><h3>Main Sorting Facility</h3></div>
+          </div>
+          <div class="infra-item" data-motion="infra-item-2">
+            <img src="images/infra-machinery.jpg" alt="Heavy Machinery" />
+            <div class="infra-overlay"><h3>Heavy Machinery</h3></div>
+          </div>
+          <div class="infra-item" data-motion="infra-item-3">
+            <img src="images/infra-warehouse.jpg" alt="Warehouse" />
+            <div class="infra-overlay"><h3>Storage Warehouses</h3></div>
+          </div>
+          <div class="infra-item" data-motion="infra-item-4">
+            <img src="images/infra-logistics.jpg" alt="Logistics Fleet" />
+            <div class="infra-overlay"><h3>Logistics Fleet</h3></div>
+          </div>
+          <div class="infra-item" data-motion="infra-item-5">
+            <img src="images/infra-office.jpg" alt="Operations Office" />
+            <div class="infra-overlay"><h3>Operations HQ</h3></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: BUSINESS REGISTRATION DETAILS (Data Table Style) -->
+    <section class="about-registration" id="registration">
+      <div class="reg-container" data-motion="reg-slide-up">
+        <div class="reg-header">
+          <h2>Business Registration</h2>
+          <p>We are a fully registered and compliant corporate entity.</p>
+        </div>
+        <div class="reg-list">
+          <div class="reg-item">
+            <div class="reg-label"><i class="fas fa-file-invoice"></i> Legal Name</div>
+            <div class="reg-value">Scrap Recycle LLC</div>
+          </div>
+          <div class="reg-item">
+            <div class="reg-label"><i class="fas fa-fingerprint"></i> Registration No.</div>
+            <div class="reg-value">SR-8472-2024</div>
+          </div>
+          <div class="reg-item">
+            <div class="reg-label"><i class="fas fa-id-card"></i> Tax ID (GST/VAT)</div>
+            <div class="reg-value">TAX-992-88-3321</div>
+          </div>
+          <div class="reg-item">
+            <div class="reg-label"><i class="fas fa-certificate"></i> Environmental Permit</div>
+            <div class="reg-value">EP-2024-998A (Valid)</div>
+          </div>
+          <div class="reg-item">
+            <div class="reg-label"><i class="fas fa-map-marker-alt"></i> Registered Address</div>
+            <div class="reg-value">123 Recycling Way, Green City</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER (UNTOUCHED) ========== -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      
+      <div class="footer-col">
+        <a href="index.html" class="footer-logo">
+          <div class="logo-icon"><img src="images/logo.png" alt="Scrap Recycle Logo"></div>
+          <div class="logo-text">
+            <div class="logo-main">SCRAP <span>RECYCLE</span></div>
+          </div>
+        </a>
+        <p class="footer-about">
+          Leading the way in responsible scrap buying and recycling. We help businesses and individuals turn waste into value while protecting the environment.
+        </p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="contact.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Materials</h3>
+        <ul class="footer-links">
+          <li><a href="scrap material.html">Scrap Metal</a></li>
+          <li><a href="scrap material.html">Plastics</a></li>
+          <li><a href="scrap material.html">Paper & Cardboard</a></li>
+          <li><a href="scrap material.html">E-Waste</a></li>
+          <li><a href="scrap material.html">Copper & Aluminum</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact Us</h3>
+        <ul class="footer-contact">
+          <li>
+            <i class="fas fa-map-marker-alt"></i>
+            <span>123 Recycling Way, Green City, GC 45678</span>
+          </li>
+          <li>
+            <i class="fas fa-phone-alt"></i>
+            <span>+1 (800) 555-SCRP</span>
+          </li>
+          <li>
+            <i class="fas fa-envelope"></i>
+            <span>info@scraprecycle.com</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="copyright">
+        &copy; 2024 Scrap Recycle. All rights reserved.
+      </div>
+      <div class="footer-bottom-links">
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Framer Motion Setup & Scripts -->
+  <script>
+    (function() {
+      // ---------- DARK MODE ----------
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') {
+        htmlEl.setAttribute('data-theme', 'dark');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+      } else {
+        htmlEl.setAttribute('data-theme', 'light');
+        themeIcon.classList.replace('fa-sun', 'fa-moon');
+      }
+
+      themeToggle.addEventListener('click', () => {
+        if (htmlEl.getAttribute('data-theme') === 'dark') {
+          htmlEl.setAttribute('data-theme', 'light');
+          themeIcon.classList.replace('fa-sun', 'fa-moon');
+          localStorage.setItem('theme', 'light');
+        } else {
+          htmlEl.setAttribute('data-theme', 'dark');
+          themeIcon.classList.replace('fa-moon', 'fa-sun');
+          localStorage.setItem('theme', 'dark');
+        }
+      });
+
+      // ---------- RTL / LTR TOGGLE ----------
+      const rtlToggle = document.getElementById('rtlToggle');
+      if (!htmlEl.getAttribute('dir')) htmlEl.setAttribute('dir', 'ltr');
+      rtlToggle.addEventListener('click', () => {
+        if (htmlEl.getAttribute('dir') === 'rtl') {
+          htmlEl.setAttribute('dir', 'ltr');
+        } else {
+          htmlEl.setAttribute('dir', 'rtl');
+        }
+      });
+
+      // ---------- MOBILE HAMBURGER MENU ----------
+      const hamburger = document.getElementById('hamburger');
+      const navMenu = document.getElementById('navMenu');
+      const navOverlay = document.getElementById('navOverlay');
+
+      function closeMenu() {
+        navMenu.classList.remove('active');
+        if (navOverlay) navOverlay.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+        const icon = hamburger.querySelector('i');
+        if (icon) icon.classList.replace('fa-times', 'fa-bars');
+      }
+
+      hamburger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = navMenu.classList.toggle('active');
+        if (navOverlay) navOverlay.classList.toggle('active', isOpen);
+        hamburger.setAttribute('aria-expanded', isOpen);
+
+        const icon = hamburger.querySelector('i');
+        if (icon) {
+          if (isOpen) {
+            icon.classList.replace('fa-bars', 'fa-times');
+          } else {
+            icon.classList.replace('fa-times', 'fa-bars');
+          }
+        }
+      });
+
+      if (navOverlay) {
+        navOverlay.addEventListener('click', closeMenu);
+      }
+
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+
+      // Highlight active nav link based on current page URL
+      const currentPath = window.location.pathname.split('/').pop().toLowerCase() || 'index.html';
+      document.querySelectorAll('.nav-links li a').forEach(link => {
+        const rawHref = link.getAttribute('href');
+        if (!rawHref) return;
+        const linkPath = decodeURIComponent(rawHref).split('/').pop().toLowerCase();
+        if (linkPath === currentPath || (currentPath === '' && linkPath === 'index.html')) {
+          link.classList.add('active');
+        }
+      });
+    })();
+
+    // ---------- FRAMER MOTION ANIMATIONS (About Page Unique) ----------
+    window.addEventListener('load', () => {
+      if (!window.motion) return;
+      const { animate, inView, stagger } = window.motion;
+      const animConfig = { duration: 0.8, ease: "easeOut" };
+
+      // Hero Zoom In
+      inView("[data-motion='hero-zoom']", (el) => {
+        animate(el, { opacity: [0, 1], scale: [0.95, 1] }, { duration: 1.2, ease: "easeOut", delay: 0.2 });
+      }, { margin: "-10%" });
+
+      // Profile Row 1 (Image Left, Text Right)
+      inView("[data-motion='profile-img-left']", (el) => {
+        animate(el, { opacity: [0, 1], x: [-40, 0] }, animConfig);
+      }, { margin: "-10%" });
+      inView("[data-motion='profile-text-right']", (el) => {
+        animate(el, { opacity: [0, 1], x: [40, 0] }, animConfig);
+      }, { margin: "-10%" });
+
+      // Profile Row 2 (Image Right, Text Left)
+      inView("[data-motion='profile-img-right']", (el) => {
+        animate(el, { opacity: [0, 1], x: [40, 0] }, animConfig);
+      }, { margin: "-10%" });
+      inView("[data-motion='profile-text-left']", (el) => {
+        animate(el, { opacity: [0, 1], x: [-40, 0] }, animConfig);
+      }, { margin: "-10%" });
+
+      // Experience Title Fade Down
+      inView("[data-motion='exp-title']", (el) => {
+        animate(el, { opacity: [0, 1], y: [-30, 0] }, animConfig);
+      }, { margin: "-10%" });
+
+      // Experience Bars Stagger (Width from 0)
+      inView("[data-motion='exp-bar-1']", (el) => {
+        animate(el, { opacity: [0, 1], scaleX: [0, 1], originX: 0 }, { duration: 0.8, ease: "easeOut" });
+      }, { margin: "-10%" });
+      inView("[data-motion='exp-bar-2']", (el) => {
+        animate(el, { opacity: [0, 1], scaleX: [0, 1], originX: 0 }, { delay: 0.1, duration: 0.8, ease: "easeOut" });
+      }, { margin: "-10%" });
+      inView("[data-motion='exp-bar-3']", (el) => {
+        animate(el, { opacity: [0, 1], scaleX: [0, 1], originX: 0 }, { delay: 0.2, duration: 0.8, ease: "easeOut" });
+      }, { margin: "-10%" });
+      inView("[data-motion='exp-bar-4']", (el) => {
+        animate(el, { opacity: [0, 1], scaleX: [0, 1], originX: 0 }, { delay: 0.3, duration: 0.8, ease: "easeOut" });
+      }, { margin: "-10%" });
+
+      // Mission Cards (Pop Up with BackOut)
+      inView("[data-motion='mission-card-left']", (el) => {
+        animate(el, { opacity: [0, 1], scale: [0.8, 1], y: [50, 0] }, { duration: 0.8, ease: "backOut" });
+      }, { margin: "-10%" });
+      inView("[data-motion='mission-card-right']", (el) => {
+        animate(el, { opacity: [0, 1], scale: [0.8, 1], y: [50, 0] }, { delay: 0.2, duration: 0.8, ease: "backOut" });
+      }, { margin: "-10%" });
+
+      // Infrastructure Title Fade
+      inView("[data-motion='infra-title']", (el) => {
+        animate(el, { opacity: [0, 1], y: [-20, 0] }, animConfig);
+      }, { margin: "-10%" });
+
+      // Infrastructure Grid Items (Stagger Scale)
+      inView("[data-motion='infra-item-1']", (el) => {
+        animate(el, { opacity: [0, 1], scale: [0.9, 1] }, animConfig);
+      }, { margin: "-10%" });
+      inView("[data-motion='infra-item-2']", (el) => {
+        animate(el, { opacity: [0, 1], scale: [0.9, 1] }, { delay: 0.1, ...animConfig });
+      }, { margin: "-10%" });
+      inView("[data-motion='infra-item-3']", (el) => {
+        animate(el, { opacity: [0, 1], scale: [0.9, 1] }, { delay: 0.2, ...animConfig });
+      }, { margin: "-10%" });
+      inView("[data-motion='infra-item-4']", (el) => {
+        animate(el, { opacity: [0, 1], scale: [0.9, 1] }, { delay: 0.3, ...animConfig });
+      }, { margin: "-10%" });
+      inView("[data-motion='infra-item-5']", (el) => {
+        animate(el, { opacity: [0, 1], scale: [0.9, 1] }, { delay: 0.4, ...animConfig });
+      }, { margin: "-10%" });
+
+      // Registration Slide Up
+      inView("[data-motion='reg-slide-up']", (el) => {
+        animate(el, { opacity: [0, 1], y: [60, 0] }, { duration: 1, ease: "easeOut" });
+      }, { margin: "-10%" });
+    });
+  </script>
+</body>
+</html>
